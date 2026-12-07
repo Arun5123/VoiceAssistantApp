@@ -260,3 +260,4 @@ memories, expenses, voice notes, dictated text, OTPs, steps and screen time neve
 ## Excel sheets
 Jarvis writes Jarvis-Money.xlsx and Jarvis-App-Usage.xlsx into Downloads/Jarvis/ (visible to any app that can read Downloads; that is by your request) and refreshes them daily once you have saved them once. Money rows come from the money book (bank SMS already read by the ledger) and the expenses you told Jarvis; the Dues sheet comes from the companion dues report. Nothing leaves the phone unless you tap Share. App hours need Usage access; Android keeps only about a week of detail, so Jarvis keeps its own daily totals in a private file.
 # VoiceAssistantApp
+# VoiceAssistantApp
