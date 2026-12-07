@@ -56,14 +56,14 @@ public final class BackupManager {
      * res/xml/backup_rules.xml had for the cloud, so the zip can no longer carry more than the rules allow.
      * vault/ is encrypted with a Keystore key that never leaves this phone, so a copy could not be opened elsewhere.
      */
-    static final Set<String> EXCLUDED_DIRS = new HashSet<>(Arrays.asList(
-            "logs", "profileInstalled", "ledger", "companion", "sheets", "vault", "flight", "shop-captures", "karaoke"));
+    /** Folders under files/ that never go into the backup zip. Shared with {@link BackupConstants#EXCLUDED_DIRS}. */
+    static final Set<String> EXCLUDED_DIRS = BackupConstants.EXCLUDED_DIRS;
     /**
      * Preference files that stay on this phone: saved cards, call answering, the flight recorder, the misses list, and the
      * find-my-phone code, wrong-code counters and request history (review S10).
      */
-    static final Set<String> EXCLUDED_PREFS = new HashSet<>(Arrays.asList(
-            "feature_shop.xml", "feature_callanswer.xml", "flight.xml", "datareview_private.xml", "feature_findphone.xml"));
+    /** Preference files that stay on this phone. Shared with {@link BackupConstants#EXCLUDED_PREFS}. */
+    static final Set<String> EXCLUDED_PREFS = BackupConstants.EXCLUDED_PREFS;
 
     /**
      * Writes a password-encrypted backup to Downloads; returns where it went ("Download/Jarvis-backup-....jvbk"), or

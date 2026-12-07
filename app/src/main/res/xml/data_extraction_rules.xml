@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Review S1 (2026-12-02): nothing goes to Google cloud backup or to a new phone by device transfer (Android 12+
-     still runs device transfer when allowBackup is false). Use include-list of harmless settings only.
-     Jarvis's own password-encrypted backup (Settings > Back up, utils/BackupManager) is the one way to move data. -->
+<!-- Review S2 (2026-12-02): nothing goes to Google cloud backup or to a new phone by device transfer.
+     Include-list of harmless settings only (no personal data). Jarvis's own password-encrypted backup
+     (Settings > Back up, utils/BackupManager) is the one way to move data. Exclude list is shared
+     with BackupManager.EXCLUDED_DIRS via BackupConstants. -->
 <data-extraction-rules>
     <cloud-backup>
         <!-- include-list of harmless settings only (no personal data allowed) -->
