@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HUD look (2026-12-02): navy glass, cyan glow. dialer_key is the "plain" outline colour; any other colour gives a solid glowing button. -->
+    <color name="dialer_bg">#050B15</color>
+    <color name="dialer_key">#1F7E99</color>
+    <color name="dialer_key_on">#2FE6FF</color>
+    <color name="dialer_green">#27E08A</color>
+    <color name="dialer_red">#FF4D5E</color>
+    <color name="dialer_text">#E8F6FF</color>
+    <color name="dialer_text_dim">#8FA9BF</color>
+</resources>

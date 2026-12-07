@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/owner_name_label" />
+
+        <EditText
+            android:id="@+id/owner_name_edit_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="name"
+            android:hint="@string/owner_name_hint"
+            android:inputType="textPersonName|textCapWords"
+            android:minHeight="48dp" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/wake_word_label" />
+
+        <EditText
+            android:id="@+id/wake_word_edit_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints=""
+            android:hint="@string/wake_word_hint"
+            android:inputType="text"
+            android:minHeight="48dp" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/reply_language_label" />
+
+        <RadioGroup
+            android:id="@+id/reply_language_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/reply_english"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="24dp"
+                android:minHeight="48dp"
+                android:text="@string/reply_english" />
+
+            <RadioButton
+                android:id="@+id/reply_tamil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/reply_tamil" />
+        </RadioGroup>
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/confirm_smart_match_section" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/confirm_smart_match_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/confirm_smart_match_label" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/confirm_smart_match_hint"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/language_label" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/language_hint"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <RadioGroup
+            android:id="@+id/language_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/language_ta_in"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/language_tamil" />
+
+            <RadioButton
+                android:id="@+id/language_en_in"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/language_english_in" />
+
+            <RadioButton
+                android:id="@+id/language_en_us"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/language_english_us" />
+        </RadioGroup>
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/active_listening_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/active_listening_label" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/active_listening_hint"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/announce_calls_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/announce_calls_label" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/offline_wake_word_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/offline_wake_word_label" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/offline_wake_word_hint"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/barge_in_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/barge_in_label" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/barge_in_hint"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/headset_button_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/headset_button_label" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/bluetooth_voice_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/bluetooth_voice_label" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/bluetooth_voice_hint"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/voice_lock_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/voice_lock_label" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/voice_lock_hint"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/voice_lock_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/learn_voice_button"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/learn_voice_button" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/confirm_actions_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/confirm_actions_label" />
+
+        <Button
+            android:id="@+id/look_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:minHeight="48dp"
+            android:textAllCaps="false" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/floating_widget_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/floating_widget_label" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/announce_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/announce_label" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/daily_greetings_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/daily_greetings_label" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/start_on_boot_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/start_on_boot_label" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/call_assistant_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/call_assistant_label" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:labelFor="@+id/call_delay_edit_text"
+                android:text="@string/call_assistant_delay_label" />
+
+            <EditText
+                android:id="@+id/call_delay_edit_text"
+                android:layout_width="80dp"
+                android:layout_height="wrap_content"
+                android:autofillHints=""
+                android:importantForAutofill="no"
+                android:inputType="number"
+                android:maxLength="3"
+                android:minHeight="48dp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/call_assistant_help"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/voice_label" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/voice_pitch" />
+
+        <SeekBar
+            android:id="@+id/pitch_seekbar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:max="15" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/voice_speed" />
+
+        <SeekBar
+            android:id="@+id/speed_seekbar"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:max="15" />
+
+        <Button
+            android:id="@+id/test_voice_button"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/voice_test" />
+
+        <Button
+            android:id="@+id/neural_tts_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/neural_tts_voices_none" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/permissions_label" />
+
+        <Button
+            android:id="@+id/notification_access_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/accessibility_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/accessibility_hint"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/more_features_label" />
+
+        <Button
+            android:id="@+id/safety_settings_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/safety_settings_button" />
+
+        <Button
+            android:id="@+id/feature_permissions_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/feature_permissions_hint"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/dnd_access_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/write_settings_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/usage_access_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/exact_alarms_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/assistant_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/default_assistant" />
+
+        <Button
+            android:id="@+id/ai_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/backup_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/backup_now" />
+
+        <!-- Batch 13 (A01): what Jarvis keeps and whether every store reads back. -->
+        <Button
+            android:id="@+id/data_health_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/data_health" />
+
+        <Button
+            android:id="@+id/restore_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/restore_backup" />
+
+        <Button
+            android:id="@+id/crash_log_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/share_crash_log" />
+
+        <!-- Batch 12 (decision 9): flight recorder Export, Wipe and the 24 h debug-text switch. -->
+        <Button
+            android:id="@+id/flight_export_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/flight_export" />
+
+        <Button
+            android:id="@+id/flight_wipe_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/flight_wipe" />
+
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/flight_debug_switch"
+            style="@style/SettingsSwitch"
+            android:text="@string/flight_debug_text" />
+
+        <Button
+            android:id="@+id/battery_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <Button
+            android:id="@+id/call_screening_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/special_access_hint"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <TextView
+            style="@style/SettingsLabel"
+            android:text="@string/home_city_label" />
+
+        <EditText
+            android:id="@+id/home_city_edit_text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:autofillHints="postalAddress"
+            android:hint="@string/home_city_hint"
+            android:inputType="textCapWords"
+            android:minHeight="48dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/home_city_help"
+            android:textColor="@color/text_secondary_dark"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/save_button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/save_button" />
+    </LinearLayout>
+</ScrollView>

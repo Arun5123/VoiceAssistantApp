@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Review S7 (2026-12-02): plain http is refused for the whole app, except the radio stream hosts below.
+  Every web lookup goes through utils/OutboundGuard, which also refuses http://.
+  The hosts come from a Radio Browser survey on 2026-12-02 (Tamil, Hindi and India stations, most played first):
+  only the hosts that serve http-only streams. 19 of 184 Tamil stations were http-only, mostly on stream.zeno.fm.
+  A station on a host not listed here is skipped by the radio picker (RadioQuery.pick checks each host); add its
+  host here if a station you want is missing. Stream hosts only: never add a host that serves web pages or APIs.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Shared radio stream platforms -->
+        <domain includeSubdomains="true">zeno.fm</domain>
+        <domain includeSubdomains="true">zenolive.com</domain>
+        <!-- zeno.fm answers http with a 302 to stream-NNN.surfernetwork.com (found on the phone 2026-12-02) -->
+        <domain includeSubdomains="true">surfernetwork.com</domain>
+        <domain includeSubdomains="true">streamtheworld.com</domain>
+        <domain includeSubdomains="true">shoutca.st</domain>
+        <domain includeSubdomains="true">fastcast4u.com</domain>
+        <domain includeSubdomains="true">yesstreaming.net</domain>
+        <domain includeSubdomains="true">voscast.com</domain>
+        <domain includeSubdomains="true">airtime.pro</domain>
+        <domain includeSubdomains="true">internet-radio.com</domain>
+        <domain includeSubdomains="true">radioboss.fm</domain>
+        <domain includeSubdomains="true">bitgravity.com</domain>
+        <!-- Station hosts (Tamil, devotional and Indian music) -->
+        <domain includeSubdomains="true">lankasri.fm</domain>
+        <domain includeSubdomains="true">pixelinmedia.com</domain>
+        <domain includeSubdomains="true">radiosai.net</domain>
+        <domain includeSubdomains="true">akalmultimedia.net</domain>
+        <domain includeSubdomains="true">radiobollyfm.in</domain>
+        <domain includeSubdomains="true">vvradio.co.in</domain>
+        <!-- Tamil stations served from a bare IP address -->
+        <domain includeSubdomains="false">162.252.85.85</domain>
+        <domain includeSubdomains="false">136.243.44.41</domain>
+        <domain includeSubdomains="false">220.247.234.207</domain>
+        <domain includeSubdomains="false">149.56.234.138</domain>
+    </domain-config>
+</network-security-config>

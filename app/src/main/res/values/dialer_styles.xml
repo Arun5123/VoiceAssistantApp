@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Batch 14h: the phone screens (dialer, in-call, role request). Plain dark, large text. -->
+    <style name="DialerTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/dialer_bg</item>
+        <item name="android:statusBarColor">@color/dialer_bg</item>
+        <item name="android:navigationBarColor">@color/dialer_bg</item>
+        <item name="android:alertDialogTheme">@style/HudDialog</item>
+    </style>
+
+    <style name="DialerRoleTheme" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>

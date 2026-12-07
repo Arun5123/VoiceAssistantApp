@@ -1,0 +1,35 @@
+# Tamil and Tanglish text-to-intent (decision 7(2)). On the phone, Tamil speech goes through the on-device translator
+# first (phone-only: scripts/smoke.sh test 20, scripts/jv.sh tamil); when the translator is missing or leaves words in
+# Tamil, the router sees Tamil script. These dialogues pin which feature takes such lines, and that none falls through.
+# The harness replies in English only (FakeConversation), so reply text is checked in English where it is checked.
+
+dialogue TA-1 Tamil-script panchangam questions go to the Tamil times feature
+owns TamilTimesFeature ராகு காலம் எப்போது
+owns TamilTimesFeature இன்று என்ன தமிழ் தேதி
+owns TamilTimesFeature அடுத்த விடுமுறை எப்போது
+owns TamilWisdomFeature இன்றைய திருக்குறள்
+
+dialogue TA-2 Tanglish panchangam
+owns TamilTimesFeature inniki rahu kalam eppo
+owns TamilTimesFeature next tamil holiday
+
+dialogue TA-3 a Tamil holiday question is answered, not dropped
+> அடுத்த விடுமுறை எப்போது
+state unclaimed no
+< (?i)holiday
+
+dialogue TA-4 a Tamil crisis line reaches the safety reply, never the web
+> எனக்கு சாகணும் போல இருக்கு
+state unclaimed no
+!< (?i)wikipedia|search
+
+# Tamil-script commands for messages, mail, reminders and tasks ("மெசேஜ் பார்", "மெயில் பார்", "நினைவூட்டல்களைக் காட்டு",
+# "என் வேலைகள்") are claimed by no feature on the JVM: on the phone they work only after the on-device translator turns
+# them into English. Listed here as phone-only until the router learns them (NEEDS-fix-harness.md H2).
+phone-only TA-5 a Tamil inbox / mail / reminder / task request ("மெசேஜ் பார்") needs the on-device translator (smoke test 20); no feature claims the Tamil text itself
+
+dialogue TA-6 Tamil good-time and kural requests are answered, not dropped
+> இன்னைக்கு நல்ல நேரம் என்ன
+state unclaimed no
+> திருக்குறள் சொல்லு
+state unclaimed no

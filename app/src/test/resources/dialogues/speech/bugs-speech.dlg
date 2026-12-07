@@ -1,0 +1,85 @@
+# Bugs that were "phone-only" because they need SpeechProcessor itself, a notification, a timer or the network.
+# Run by SpeechDialogueTest (Robolectric): the real SpeechProcessor.processCommand with fake contacts, SMS, notifications
+# and network (format: see SpeechDialogueTest). bugs.dlg keeps one line per bug that says "speech:".
+
+dialogue BUG-1 "speak normally" resets the rate
+> speak slower
+< (?i)is this speed better
+rate < 1.0
+> yes
+rate < 1.0
+> speak normally
+< (?i)normal speed
+rate = 1.0
+
+dialogue BUG-2 "Is this speed better?" then yes keeps the new speed
+> speak slower
+< (?i)is this speed better
+waiting yes
+> yes
+rate < 1.0
+waiting no
+!< (?i)wikipedia|search
+
+dialogue BUG-8 "slower" after "Is this speed better?" is one more step, not a web search
+> speak slower
+rate < 1.0
+> slower
+< (?i)is this speed better
+rate < 0.8
+!< (?i)wikipedia|search
+
+dialogue BUG-6 "any unread messages" reads the notifications, not the web
+notif WhatsApp | Ravi | are you coming tonight
+> any unread messages
+< (?i)whatsapp|ravi
+!< (?i)wikipedia|search the web
+sent none
+
+dialogue BUG-9 "any new text messages" checks what arrived, it does not start a message
+notif-access
+> any new text messages
+< (?i)no new notifications|nothing new
+!< (?i)who should i|what.s the message
+sent none
+
+dialogue BUG-10 "how much time is left" answers from Jarvis's own timer
+timer 300
+> how much time is left
+< (?i)(4|5) minutes?.*left|left on the timer
+
+dialogue BUG-20 a stale "hear more" offer does not swallow the next question
+net (?i)wikipedia\.org/w/api\.php\?action=query&list=search => {"query":{"search":[{"title":"Photosynthesis"}]}}
+net (?i)wikipedia\.org/w/api\.php\?action=query&prop=extracts => {"query":{"pages":{"1":{"title":"Photosynthesis","extract":"Photosynthesis is a process used by plants and other organisms to convert light energy into chemical energy. It happens in the leaves."}}}}
+> what is photosynthesis
+< (?i)light energy
+> what is photosynthesis
+< (?i)would you like to hear more about photosynthesis
+waiting yes
+> what time is it
+< (?i)\d{1,2}:\d{2}
+!< (?i)hear more|didn.t (get|catch)|let.s leave that
+waiting no
+
+dialogue BUG-23 "no" to "Did you mean ...?" asks again, no web search
+contact Ravi Kumar | 9876543210
+online
+> get ravi on the phone for me
+< (?i)did you mean|call ravi
+> no
+!< (?i)search (google|the web)|wikipedia
+!fetched .
+sent none
+
+dialogue BUG-24 a how-to is not answered from Wikipedia
+net (?i)wikipedia\.org/w/api\.php\?action=query&list=search => {"query":{"search":[{"title":"Tea"}]}}
+net (?i)wikipedia\.org/w/api\.php\?action=query&prop=extracts => {"query":{"pages":{"1":{"title":"Tea","extract":"The East India Company traded tea from China for many years and made the drink popular in Britain."}}}}
+> how do I make tea
+!< (?i)according to wikipedia|east india
+sent none
+
+dialogue BUG-5 "cancel the timer" on Jarvis's own timer opens the clock's dismiss (Android cannot stop it silently)
+timer 300
+> cancel the timer
+< (?i)timer
+sent (?i)DISMISS_TIMER|SHOW_TIMERS|timer

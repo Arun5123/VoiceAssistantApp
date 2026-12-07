@@ -1,0 +1,10 @@
+thirukkural.tsv is derived from "thirukkural" by tk120404 (https://github.com/tk120404/thirukkural),
+licensed under the Apache License, Version 2.0 (see LICENSE-thirukkural-dataset.txt).
+Changes: kept only the kural number, the two Tamil lines, the English prose explanation and the
+chapter names; converted from JSON to tab-separated text.
+
+The Tamil text of the Thirukkural (Thiruvalluvar) is in the public domain. The English prose
+explanations are 19th-century translations (W. H. Drew / J. Lazarus / G. U. Pope era) that are in the
+public domain. The modern Tamil commentaries (Mu. Varadarasanar, Solomon Pappaiah, M. Karunanidhi) and
+the modern English verse translation in the source dataset are NOT included, as they may still be
+under copyright.

@@ -1,0 +1,5 @@
+melspectrogram.tflite, embedding_model.tflite and hey_jarvis_v0.1.tflite are from openWakeWord
+v0.5.1 by David Scripka (https://github.com/dscripka/openWakeWord). The code is Apache 2.0; the
+pre-trained models are licensed CC BY-NC-SA 4.0 (non-commercial use only). Jarvis is a personal,
+non-commercial app.
+melspectrogram.tflite: input shape set to [1, 1760] (was a [1, 1] placeholder) so it loads without resizing.

@@ -1,0 +1,19 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+# Local Gradle distributions downloaded by hand; the wrapper fetches its own copy.
+/gradle-*/
+/gradle-*.zip
+/gradle/*.zip
+# Release signing material
+keystore.properties
+*.jks
+*.keystore
+# Temporary multi-agent build workspace
+/.jarvis-work/

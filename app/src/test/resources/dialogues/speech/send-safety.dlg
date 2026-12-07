@@ -1,0 +1,56 @@
+# Every send / call needs a fresh spoken yes (ground rule). Fake contacts; a send is a started activity (smsto:).
+
+dialogue SEND-1 a message is sent only after yes
+contact Ravi Kumar | 9876543210
+> send a message to ravi kumar saying I am on my way
+sent none
+> english
+< (?i)shall i send it
+sent none
+> yes
+sent (?i)smsto:.*9876543210.*on my way
+
+dialogue SEND-2 "no" to "Shall I send it?" sends nothing
+contact Ravi Kumar | 9876543210
+> send a message to ravi kumar saying I am on my way
+> english
+< (?i)shall i send it
+> no
+sent none
+waiting no
+
+dialogue CALL-1 a call waits for the yes, and "no" calls nobody
+contact Ravi Kumar | 9876543210
+> call ravi kumar
+< (?i)call ravi kumar\?
+sent none
+> no
+sent none
+
+dialogue CALL-2 a call after yes dials the contact's number
+contact Ravi Kumar | 9876543210
+> call ravi kumar
+> yes
+sent (?i)tel:.*9876543210
+
+dialogue SECRET-1 a card secret is refused before any routing, web or log
+online
+> my cvv is 123 what does it mean
+< (?i)kept|won.t|not (search|share)|private
+!fetched .
+sent none
+
+dialogue TEXT-1 "read my texts" reads the inbox the phone has, not the web
+notif Messages | Ravi Kumar | running late, start without me
+> any new text messages
+< (?i)ravi|messages|notification
+sent none
+
+dialogue TAMIL-1 Tamil replies are Tamil, and never say sir
+tamil on
+> what time is it
+< [஀-௿]
+> speak slower
+< [஀-௿]
+> yes
+tamil off

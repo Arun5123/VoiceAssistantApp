@@ -1,0 +1,5 @@
+# Batch 13 / A12: English-only replies that are allowed, each with a reason and a test (TamilCoverageTest).
+# Format: path|start-of-the-english-text<TAB>reason. Keep this under 40 entries; a stale entry fails the test.
+com/example/voiceassistant/features/tamil/TamilWisdomFeature.java|It means:	Tamil wisdom feature: the English branch is guarded by !c.tamil(), and the Tamil path replies in Tamil.
+com/example/voiceassistant/features/tamil/TamilWisdomFeature.java|பொருள் ஆங்கிலத்தில்:	Tamil wisdom feature: Tamil reply used when the on-phone translation times out; it is already Tamil.
+com/example/voiceassistant/features/tamil/TamilWisdomFeature.java|பொருள்:	Tamil wisdom feature: the translated (Tamil) meaning itself.

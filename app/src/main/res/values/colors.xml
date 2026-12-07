@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#0A1626</color>
+    <color name="colorPrimaryDark">#050B15</color>
+    <color name="colorAccent">#2FE6FF</color>
+    <color name="surface_dark">#050B15</color>
+    <color name="card_background_dark">#0B1426</color>
+    <color name="text_primary_dark">#E8F6FF</color>
+    <color name="text_secondary_dark">#8FA9BF</color>
+    <color name="banner_warning">#4E3B00</color>
+    <color name="status_active">#27E08A</color>
+    <color name="status_inactive">#757575</color>
+    <color name="state_listening">#2196F3</color>
+    <color name="state_busy">#FFB547</color>
+    <color name="danger">#FF4D5E</color>
+    <color name="ic_launcher_background">#00838F</color>
+    <color name="hud_bg">#040912</color>
+    <color name="hud_card">#0B1426</color>
+</resources>

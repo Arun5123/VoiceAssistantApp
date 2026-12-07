@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme.Base" parent="Theme.AppCompat">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:windowBackground">@color/hud_bg</item>
+        <item name="android:statusBarColor">@color/hud_bg</item>
+        <item name="android:navigationBarColor">@color/hud_bg</item>
+        <item name="android:alertDialogTheme">@style/HudDialog</item>
+        <item name="alertDialogTheme">@style/HudDialog.Compat</item>
+        <item name="android:textColorPrimary">@color/text_primary_dark</item>
+        <item name="android:textColorSecondary">@color/text_secondary_dark</item>
+        <item name="android:colorControlActivated">@color/colorAccent</item>
+    </style>
+
+    <!-- HUD pop-ups (2026-12-02): navy glass with a cyan edge and corner brackets, cyan buttons. -->
+    <style name="HudDialog" parent="@android:style/Theme.DeviceDefault.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/hud_dialog_bg</item>
+        <item name="android:colorAccent">#2FE6FF</item>
+        <item name="android:textColorPrimary">#E8F6FF</item>
+        <item name="android:textColorSecondary">#8FA9BF</item>
+        <item name="android:textColorAlertDialogListItem">#E8F6FF</item>
+        <item name="android:colorBackground">#0A1626</item>
+    </style>
+
+    <style name="HudDialog.Compat" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/hud_dialog_bg</item>
+        <item name="colorAccent">#2FE6FF</item>
+        <item name="android:textColorPrimary">#E8F6FF</item>
+        <item name="android:textColorSecondary">#8FA9BF</item>
+    </style>
+
+    <style name="AppTheme" parent="AppTheme.Base" />
+
+    <style name="Banner">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:background">@color/banner_warning</item>
+        <item name="android:textColor">@color/text_primary_dark</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:visibility">gone</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="SettingsLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">16dp</item>
+        <item name="android:textColor">@color/colorAccent</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SettingsSwitch">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">12dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+</resources>

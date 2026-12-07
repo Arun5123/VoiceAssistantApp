@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="world_widget_title">Know your world</string>
+    <string name="world_widget_description">Top headlines, gold, the rupee and breakouts. Tap to open Know your world.</string>
+    <string name="world_widget_label">Know your world</string>
+    <string name="world_activity_label">Know your world</string>
+</resources>

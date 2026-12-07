@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Home-screen widget (features/widget). Live text is set from WidgetUpdater; these are the first-draw defaults. -->
+    <string name="widget_description">Talk to Jarvis with one tap, and see your next reminder and today\'s water.</string>
+    <string name="widget_talk">Talk</string>
+    <string name="widget_talk_desc">Talk to Jarvis</string>
+    <string name="widget_title">Jarvis</string>
+    <string name="widget_next_reminder">Next reminder</string>
+    <string name="widget_nothing_planned">Nothing planned</string>
+    <string name="widget_water_default">💧 0 of 8 glasses</string>
+</resources>

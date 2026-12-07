@@ -1,0 +1,86 @@
+# Persona day journeys (decision 7(4)): flows that already exist, replayed on the fake clock (format: see DialogueHarness).
+# Absolute dates are used where every step reads JarvisClock (trader, morning check-in). "day+N HH:MM" (N days after the
+# REAL date) is used where the voice side still stores real dates (developer tasks/breaks, friend life events; see
+# .jarvis-work/batch12/NEEDS-fix-harness.md), so the run is the same on every day it is run.
+# NSE calendar: Mon 23 Nov 2026 is a trading day, Tue 24 Nov 2026 is Guru Nanak Jayanti (closed).
+
+dialogue JOURNEY-TRADER trader's Monday: 9:20 opening note, 3:35 closing note, no wake-up on the holiday
+clock 2026-11-23T09:00
+> turn on the market brief
+< (?i)9:20.*3:35
+due trader => nothing
+next trader => 2026-11-23T09:20
+clock 2026-11-23T09:20
+due trader => open-brief
+> is today expiry day
+< (?i)expiry
+clock 2026-11-23T12:00
+due trader => nothing
+next trader => 2026-11-23T15:35
+clock 2026-11-23T15:35
+due trader => close-brief
+clock 2026-11-24T09:20
+due trader => nothing
+clock 2026-11-28T10:00
+due trader => nothing
+next trader => 2026-11-30T09:20
+> stop the market brief
+next trader => -
+
+dialogue JOURNEY-EASY easy-mode morning: simple mode, the check-in on the first unlock only, inside 5-11 AM
+clock 2026-11-23T07:30
+> keep it simple
+> no
+state simple on
+due morning => yes
+> good morning
+< (?i)good morning
+due morning => no
+clock 2026-11-24T15:00
+due morning => no
+clock 2026-11-25T08:00
+due morning => yes
+> what am I set up as
+< (?i)simple
+> stop speaking simply
+state simple off
+> what am I set up as
+!< (?i)simple mode
+
+dialogue JOURNEY-DEV developer's week: tasks, the 9:15 task note and break reminders come on the fake clock, once
+clock day+0 08:00
+> add a task fix the login bug
+< (?i)added task
+> turn on the morning task note
+< (?i)9:15
+> remind me to take a break every 50 minutes
+< (?i)break
+clock day+8 09:30
+tick dev
+< (?i)today's tasks.*fix the login bug
+< (?i)break time
+tick dev
+!< (?i)today's tasks
+> what's on my plate
+< (?i)fix the login bug
+> log work fixed the login bug
+< (?i)logged
+
+dialogue JOURNEY-FRIEND friend's day: "good luck" on the morning of the interview once, the 7:10 PM follow-up once, then never again
+clock day+0 18:00
+> I have an interview tomorrow
+< (?i)interview
+clock day+1 08:40
+tick friend-morning
+< (?i)interview|luck
+tick friend-morning
+!< (?i)interview|luck
+clock day+1 19:10
+tick friend-evening
+< (?i)interview
+state waiting yes
+> it went really well
+state waiting no
+clock day+2 19:10
+tick friend-evening
+!< (?i)interview

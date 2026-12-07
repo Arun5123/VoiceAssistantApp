@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark disc behind the mascot head; its outline also casts the soft shadow. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="#F20A1626"/>
+    <size
+        android:width="60dp"
+        android:height="60dp"/>
+</shape>

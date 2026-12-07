@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- HudSkin's per-view memory (features/hudkit/HudSkin). -->
+    <item name="hud_skin" type="id" />
+</resources>

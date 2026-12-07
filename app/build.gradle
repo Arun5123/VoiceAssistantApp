@@ -1,0 +1,171 @@
+import org.gradle.api.provider.ValueSource
+import org.gradle.api.provider.ValueSourceParameters
+
+
+plugins {
+    id 'com.android.application'
+}
+
+// Release signing is read from keystore.properties (not committed). Without it,
+// release builds are produced unsigned so they can be signed by CI.
+def keystorePropertiesFile = rootProject.file('keystore.properties')
+def keystoreProperties = new Properties()
+if (keystorePropertiesFile.exists()) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+}
+
+// versionCode = UTC yyMMddHH of the build (e.g. 26120218). UTC so a daylight-saving change can never lower it, hour
+// resolution so rebuilds within one hour keep the same code (adb install -r accepts an equal code, refuses a lower one).
+// A ValueSource is re-evaluated on every run, so the configuration cache is only reused within the same hour.
+// Override with -PversionCodeOverride=N if ever needed. yyMMddHH never exceeds 99123123, far below the int limit.
+abstract class UtcHourStamp implements ValueSource<Integer, ValueSourceParameters.None> {
+    Integer obtain() {
+        def f = new java.text.SimpleDateFormat('yyMMddHH')
+        f.setTimeZone(TimeZone.getTimeZone('UTC'))
+        return Integer.valueOf(f.format(new Date()))
+    }
+}
+def jarvisVersionCode = providers.gradleProperty('versionCodeOverride').map { it as Integer }
+        .orElse(providers.of(UtcHourStamp) {})
+
+android {
+    namespace 'com.example.voiceassistant'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.example.voiceassistant"
+        minSdk 26
+        targetSdk 35
+        versionCode jarvisVersionCode.get()
+        versionName "2.0.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // Personal use on one 64-bit ARM phone: only its native libraries (ML Kit, TFLite), which
+        // roughly halves the APK compared with also shipping 32-bit ARM and x86.
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropertiesFile.exists()) {
+                storeFile rootProject.file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro', 'libs/sherpa-onnx.pro'
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+        // Review S3 (2026-12-02): the build for everyday use on the owner's phone. Not debuggable, so "adb run-as"
+        // cannot read Jarvis's files, and it has no debug command receiver or QA screen (those live in src/debug).
+        // Signed with this computer's debug key on purpose: it installs over the current debug install with no
+        // uninstall and no data loss. Moving to a real release key later needs one uninstall (see FOR-AGENTS.md).
+        // R8 stays off here because the debug code is what has been tested on the phone; turn it on after a smoke run.
+        daily {
+            initWith release
+            debuggable false
+            jniDebuggable false
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.debug
+            versionNameSuffix "-daily"
+            matchingFallbacks = ['release']
+        }
+    }
+
+    // The daily build uses the release-only sources (no debug hooks).
+    sourceSets {
+        daily {
+            java.srcDirs += 'src/release/java'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    // The wake-word models are memory-mapped straight from the APK, so they must stay uncompressed.
+    androidResources {
+        noCompress 'tflite'
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                    'META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt',
+                    'META-INF/license.txt', 'META-INF/NOTICE', 'META-INF/NOTICE.txt',
+                    'META-INF/notice.txt', 'META-INF/ASL2.0'
+            ]
+        }
+    }
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+    }
+}
+
+
+dependencies {
+    // AndroidX pulls in mixed kotlin-stdlib versions; the BOM keeps them aligned.
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22')
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.13.1'
+    implementation 'androidx.cardview:cardview:1.0.0'
+    implementation 'androidx.localbroadcastmanager:localbroadcastmanager:1.1.0'
+
+    // On-device Tamil<->English translation and English smart replies (no API key, no server)
+    implementation 'com.google.mlkit:translate:17.0.3'
+    implementation 'com.google.mlkit:smart-reply:17.0.4'
+
+    // Camera: QR/barcode scanning and reading printed text (features/vision)
+    implementation 'androidx.camera:camera-core:1.4.2'
+    implementation 'androidx.camera:camera-camera2:1.4.2'
+    implementation 'androidx.camera:camera-lifecycle:1.4.2'
+    implementation 'androidx.camera:camera-view:1.4.2'
+    implementation 'com.google.mlkit:barcode-scanning:17.3.0'
+    implementation 'com.google.mlkit:text-recognition:16.0.1'
+    // "Photos of the beach": on-phone image labels.
+    implementation 'com.google.mlkit:image-labeling:17.0.9'
+    // "Scan this to PDF": Google's document scanner (Play services, on the phone).
+    implementation 'com.google.android.gms:play-services-mlkit-document-scanner:16.0.0'
+
+    // Experimental on-device AI (MediaPipe LLM inference; the model is downloaded from Settings).
+    implementation 'com.google.mediapipe:tasks-genai:0.10.21' // newer versions need Java 21 to build
+    // On-phone "Hey Jarvis" detection (openWakeWord models).
+    implementation 'org.tensorflow:tensorflow-lite:2.16.1'
+    // Voice lock: speaker embeddings on the phone (sherpa-onnx 2.0.1, Apache-2.0, onnxruntime linked in;
+    // only its arm64 library ships). The CAM++ model is downloaded on first use, not bundled.
+    // Its Kotlin classes need only kotlin-stdlib basics (Intrinsics, Unit, Function1), covered by the BOM above.
+    implementation files('libs/sherpa-onnx-2.0.1.aar')
+    testImplementation 'junit:junit:4.13.2'
+    // Batch 12 (owner NEEDS 8): real org.json for plain JVM tests (StoreDeletionTest); in the Gradle cache, offline OK.
+    testImplementation 'org.json:json:20180813'
+    // Scripted conversation tests run the real flows against a simulated Android.
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}

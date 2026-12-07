@@ -1,0 +1,138 @@
+# Scripted dialogues for BUG-1..34 (format: see DialogueHarness). Steps come from .jarvis-work/batch10/BOARD.md,
+# batch11/BOARD.md and QA-RESULTS.md. A dialogue that needs Android itself is "phone-only": it is listed, not run,
+# and scripts/smoke.sh or a human covers it (see .jarvis-work/BUGS.md). "speech:" marks a bug whose dialogue runs in
+# dialogues/speech/ through the real SpeechProcessor (SpeechDialogueTest: Robolectric, fake contacts, SMS, notifications, network).
+
+phone-only BUG-1 speech: runs through the real SpeechProcessor in speech/bugs-speech.dlg (SpeechDialogueTest, Robolectric); before: "speak normally" resets the rate: SpeechProcessor private routing + TextToSpeech (smoke: not in the 20; VoiceHandlingTest covers the patterns)
+phone-only BUG-2 speech: runs through the real SpeechProcessor in speech/bugs-speech.dlg (SpeechDialogueTest, Robolectric); before: "Is this speed better?" then yes: SpeechProcessor pending question + TextToSpeech
+phone-only BUG-3 "cancel my 6 am alarm": ACTION_DISMISS_ALARM intent (smoke test 6)
+phone-only BUG-4 "cancel the reminder to drink water": needs a saved reminder and AlarmManager
+phone-only BUG-5 speech: runs through the real SpeechProcessor in speech/bugs-speech.dlg (SpeechDialogueTest, Robolectric; the timer the clock app runs is phone-only); before: "cancel the timer": Android intent; timer end time lives in the service
+phone-only BUG-6 speech: runs through the real SpeechProcessor in speech/bugs-speech.dlg (SpeechDialogueTest, Robolectric); before: "any unread messages": SpeechProcessor.appNamedIn plus NotificationFlow
+phone-only BUG-7 service not running (cause: user force-stop; no code change)
+phone-only BUG-8 speech: runs through the real SpeechProcessor in speech/bugs-speech.dlg (SpeechDialogueTest, Robolectric); before: "slower" after "Is this speed better?": SpeechProcessor.changeSpeed
+phone-only BUG-9 speech: runs through the real SpeechProcessor in speech/bugs-speech.dlg (SpeechDialogueTest, Robolectric); before: "any new text messages": SpeechProcessor.checksTexts plus notification listener
+phone-only BUG-10 speech: runs through the real SpeechProcessor in speech/bugs-speech.dlg (SpeechDialogueTest, Robolectric); before: "how much time is left": SpeechProcessor.asksTimeLeft plus the service timer
+
+dialogue BUG-11 "my tasks" go to the to-do list, not the web
+> my tasks
+state unclaimed no
+> what are my tasks
+state unclaimed no
+
+dialogue BUG-12 a life event is kept and listed
+> I have an interview tomorrow
+< (?i)interview
+> what's going on in my life
+< (?i)interview
+
+dialogue BUG-13 forget one life event by its words
+> I have an interview tomorrow
+> forget about my interview
+< (?i)forgotten
+> what's going on in my life
+< (?i)nothing at the moment
+> forget about my interview
+< (?i)wasn.t keeping
+
+dialogue BUG-14 chat ends on "that's enough" (and the line does not go to the web)
+> talk to me
+> that's enough
+!< (?i)enough may refer
+state waiting no
+
+dialogue BUG-15 tone phrase gets a plain confirmation, never a generated reply
+> be formal
+< (?i)formal
+!< (?i)locker
+
+dialogue BUG-16 "what can you do for my boss" does not say "for my."
+> what can you do for my boss
+!< (?i)list for my\.
+
+dialogue BUG-17 simple mode can be removed again
+> keep it simple
+> no
+state simple on
+> turn off simple mode
+state simple off
+> what am I set up as
+< (?i)nothing is chosen
+
+dialogue BUG-17b the other off-phrases
+> keep it simple
+> no
+> I don't need simple mode anymore
+state simple off
+
+dialogue BUG-18 forget a price note
+> note the price of rice 62 rupees a kilo at nilgiris
+> forget the price of rice
+< (?i)forgotten
+> what was the price of rice last time
+< (?i)no price saved
+
+dialogue BUG-18b forget the bike mileage
+> my bike mileage is 45
+> forget my bike mileage
+< (?i)forgotten
+
+dialogue BUG-19 "and Infosys?" after a stock question
+follow what's TCS trading at | and Infosys? => infosys share price
+follow price of TCS share | and Infosys? => infosys share price
+
+phone-only BUG-20 speech: runs through the real SpeechProcessor in speech/bugs-speech.dlg (SpeechDialogueTest, Robolectric); before: stale "Would you like to hear more about X?" offer: SpeechProcessor.offerOpen + AnswerEngine.lastTopic (network)
+phone-only BUG-21 ledger phrases on the lock screen: LockGate + phone lock state (needs a locked phone, human or QA with PIN)
+phone-only BUG-22 "did anyone call me while I was away" on the lock screen / Telegram messages: LockGate + notification listener
+phone-only BUG-23 speech: runs through the real SpeechProcessor in speech/bugs-speech.dlg (SpeechDialogueTest, Robolectric); before: "no" after "Did you mean ...?": SpeechProcessor + Understand web lambda (UnderstandFlowTest covers the flow)
+phone-only BUG-24 speech: runs through the real SpeechProcessor in speech/bugs-speech.dlg (SpeechDialogueTest, Robolectric); before: "how do I make tea" is not answered from Wikipedia: AnswerEngine network (QueryRewriter.isHowTo in Batch11Round4Test)
+
+dialogue BUG-25 a joke riddle gives way to commands
+leavesjoke yes who are you
+leavesjoke yes what's the weather
+leavesjoke no what
+leavesjoke no i give up
+
+dialogue BUG-26 data balance phrases belong to the plan feature, not the web
+owns PlanFeature what's my data balance
+owns PlanFeature how much data is left
+owns PlanFeature what's my talktime balance
+
+dialogue BUG-27 "ring up Ravi" is a call
+callrewrite ring up ravi => call ravi
+callrewrite give ravi a ring => call ravi
+
+dialogue BUG-28 "call of duty release date" is not a call
+notcall call of duty release date
+
+dialogue BUG-29 "forget what I taught you" belongs to the learned-phrase feature
+> forget what I taught you
+= UnderstandFeature
+> forget my learned phrases
+= UnderstandFeature
+
+dialogue BUG-30 a follow-up keeps the kind of subject
+follow what is the weather in chennai | and infosys => -
+follow tcs share price | and infosys => infosys share price
+follow what is the weather in chennai | and mumbai => what is the weather in mumbai
+
+dialogue BUG-31 replies never begin with "Sir,"
+sir Sir, your balance is 500 rupees => your balance is 500 rupees
+sir Sorry sir, I could not find that => Sorry, I could not find that
+
+dialogue BUG-32 a riddle does not swallow the news
+leavesjoke yes what's the news
+leavesjoke yes who won the match
+leavesjoke no is it a ghost
+
+dialogue BUG-33 card secrets are refused
+secret my cvv is 123
+secret my pin is 4321
+nosecret what is cvv
+nosecret my pincode is 600001
+
+dialogue BUG-34 "cancel my 6 am alarm" is not a "no" to a call question; alarm questions have an owner
+callchoice cancel my 6 am alarm | no => OTHER
+callchoice no | no => REJECT
+callchoice yes please | yes => ANSWER
+owns AlarmListFeature what alarms do I have
