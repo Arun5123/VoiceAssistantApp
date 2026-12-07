@@ -171,9 +171,8 @@
         android:theme="@style/AppTheme"
         android:networkSecurityConfig="@xml/network_security_config"
         tools:targetApi="35">
-        <!-- allowBackup=false (review S1, 2026-12-02): nothing goes to Google cloud backup. The rules files exclude every
-             domain too, because Android 12+ still runs device-to-device transfer when allowBackup is false.
-             Jarvis's own password-encrypted backup (Settings > Back up) is the only way data leaves this app. -->
+        <!-- allowBackup=false (review S1, 2026-12-02): nothing goes to Google cloud backup. Use include-list of harmless settings only.
+             (Empty include-list means nothing transfers on Android 12+). Jarvis's own password-encrypted backup (Settings > Back up) is the only way data leaves this app. -->
         <!-- networkSecurityConfig (review S7, 2026-12-02): plain http is refused except for the radio stream hosts listed in
              res/xml/network_security_config.xml (some Tamil FM streams are http only). Web lookups are https only (OutboundGuard). -->
 
