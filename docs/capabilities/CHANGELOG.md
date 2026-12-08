@@ -10,6 +10,12 @@
 - **S1 (allowBackup=false & data extraction rules):**
   - `AndroidManifest.xml` — confirmed `allowBackup="false"` (already set).
   - `data_extraction_rules.xml` — updated to include-list only harmless settings (empty lists), blocking all app data from Android backup and device-to-device transfer.
++  - `data_extraction_rules.xml` (refinement) — `cloud-backup` and `device-transfer` now include only `general_settings.xml` (harmless settings); comments reference `BackupConstants.EXCLUDED_DIRS`/`EXCLUDED_PREFS` and the S1 review, replacing the earlier "empty lists" wording.
++  - `BackupManager.java` (refinement) — Javadoc updated: the exclude lists are the unified ones in `BackupConstants`, used consistently for zip backup and cloud backup to prevent rule drift.
+
+## 2026-12-08 Follow-up: backup exclude-list unification and harmless-settings include (S1/S2 refinement)
++- `data_extraction_rules.xml` — `cloud-backup` and `device-transfer` include `general_settings.xml` only (harmless settings), matching `BackupConstants.EXCLUDED_DIRS`/`EXCLUDED_PREFS`; comments reference the unified exclude list and the S1 review.
++- `BackupManager.java` — Javadoc updated: `EXCLUDED_DIRS`/`EXCLUDED_PREFS` now point at `BackupConstants`, so zip backup and cloud/device-transfer rules share one list and cannot diverge.
 
 ## 2026-12-03 Money duplicate fixes, accounting rules, and notification yes/no (P29, P30, P31)
 - **P31 (notification read-out yes/no):** `"needed"`, `"need it"`, `"i need it"`, `"venum"`, `"venuma"`, `"வேணும்"`, `"வேண்டும்"` now
