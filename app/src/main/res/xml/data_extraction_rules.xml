@@ -5,9 +5,9 @@
      with BackupManager.EXCLUDED_DIRS via BackupConstants. -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- include-list of harmless settings only (no personal data allowed) -->
+        <!-- Include list of harmless settings only (no personal data allowed); matches BackupConstants.EXCLUDED_DIRS and EXCLUDED_PREFS -->
     </cloud-backup>
     <device-transfer>
-        <!-- include-list of harmless settings only (no personal data allowed) -->
+        <!-- Include list of harmless settings only (no personal data allowed); matches BackupConstants.EXCLUDED_DIRS and EXCLUDED_PREFS -->
     </device-transfer>
 </data-extraction-rules>

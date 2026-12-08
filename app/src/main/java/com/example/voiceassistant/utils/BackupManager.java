@@ -31,7 +31,8 @@ import java.util.Set;
  * Backs up everything Jarvis keeps (settings, notes, lists, expenses, reminders, memories: all in
  * shared_prefs; voice notes and the diary under files/) into one password-encrypted file in Downloads, and restores it.
  * Review S2 (2026-12-02): the file is AES-GCM encrypted with a key from the owner's password ({@link BackupCrypt}),
- * and what stays on this phone is one list ({@link #EXCLUDED_DIRS}, {@link #EXCLUDED_PREFS}).
+ * and what stays on this phone is one list (the unified exclude lists defined in BackupConstants as EXCLUDED_DIRS and EXCLUDED_PREFS).
+ * Note: The exclude lists defined in BackupConstants (EXCLUDED_DIRS and EXCLUDED_PREFS) are used consistently for both zip backup and cloud backup to prevent rule drift.
  *
  * <p>Batch 13 (A01): the zip carries a manifest of every entry's size and SHA-256, a backup is verified by reading
  * it back before it is announced, and a restore is verified and staged before a single live file is replaced. An
