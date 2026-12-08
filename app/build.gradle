@@ -79,7 +79,7 @@ android {
             jniDebuggable false
             minifyEnabled false
             shrinkResources false
-            signingConfig signingConfigs.debug
+            signingConfig signingConfigs.release
             versionNameSuffix "-daily"
             matchingFallbacks = ['release']
         }
