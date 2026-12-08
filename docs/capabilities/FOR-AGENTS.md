@@ -89,6 +89,23 @@ Tests that pin these:
 - Any edit to a shared file (FeatureRegistry, FeatureExamples, SpeechProcessor, manifest, res/xml, BackupManager, services)
   goes into `.jarvis-work/<batch>/NEEDS-<name>.md` as exact, copy-pasteable edits (file, anchor line, code).
 - The integrator applies NEEDS files, then runs the gate. Progress is posted in `.jarvis-work/<batch>/BOARD.md`.
+
+## NEEDS: Shared file modifications from S1/S2/S3 (batch 17)
+
+### BackupManager.java
+- **File**: `app/src/main/java/com/example/voiceassistant/utils/BackupManager.java`
+- **Change**: `EXCLUDED_DIRS` and `EXCLUDED_PREFS` now reference `BackupConstants`. Backup zip excludes vault, ledger, companion, sheets, logs, flight, shop-captures, karaoke, plus private preference files.
+- **Anchor line**: `EXCLUDED_DIRS` and `EXCLUDED_PREFS` field declarations referencing the shared constants
+
+### data_extraction_rules.xml
+- **File**: `app/src/main/res/xml/data_extraction_rules.xml`
+- **Change**: Updated to reference S2 and shared exclude list via `BackupConstants`.
+- **Anchor line**: XML elements referencing the exclude list and backup rules
+
+### AndroidManifest.xml
+- **File**: `app/src/main/AndroidManifest.xml`
+- **Change**: Confirmed `allowBackup="false"` (already set).
+- **Anchor line**: AndroidManifest.xml `allowBackup` attribute confirmation
 - Batch briefs and rules: `.jarvis-work/<batch>/BRIEF.md`; the current batch is 15 (`.jarvis-work/batch15/`); batch 14 log: `INTEGRATE.md`, `PHONE-TESTS.md`.
 - What to do next, for every session: `docs/PENDING-ACTIONS.md` (read first; move finished items to Done in the same piece of work).
 
