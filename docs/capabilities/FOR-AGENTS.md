@@ -93,11 +93,15 @@ Tests that pin these:
 ## NEEDS: Shared file modifications from S1/S2/S3 (batch 17)
 
 ### BackupManager.java
+- **Status**: ✅ Completed - EXCLUDED_DIRS and EXCLUDED_PREFS now reference BackupConstants
+- **Anchor line**: EXCLUDED_DIRS and EXCLUDED_PREFS field declarations referencing BackupConstants
 - **File**: `app/src/main/java/com/example/voiceassistant/utils/BackupManager.java`
 - **Change**: `EXCLUDED_DIRS` and `EXCLUDED_PREFS` now reference `BackupConstants`. Backup zip excludes vault, ledger, companion, sheets, logs, flight, shop-captures, karaoke, plus private preference files.
 - **Anchor line**: `EXCLUDED_DIRS` and `EXCLUDED_PREFS` field declarations referencing the shared constants
 
 ### data_extraction_rules.xml
+- **Status**: ✅ Completed - XML updated to reference BackupConstants for exclude list
+- **Anchor line**: XML elements referencing BackupConstants.EXCLUDED_DIRS and BackupConstants.EXCLUDED_PREFS
 - **File**: `app/src/main/res/xml/data_extraction_rules.xml`
 - **Change**: Updated to reference S2 and shared exclude list via `BackupConstants`.
 - **Anchor line**: XML elements referencing the exclude list and backup rules
