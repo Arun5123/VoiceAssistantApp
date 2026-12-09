@@ -1,5 +1,9 @@
 # Changelog (newest first)
 
+## 2026-12-09 S3 verification and vault decrypt support
+- **S3 (release keystore verification):** verified `assembleDaily` produces a signed APK (`CN=Jarvis personal`), `lintDaily` passes, daily manifest is not debuggable. `keystore.properties` (gitignored) references the release keystore at `~/.jarvis-keys/jarvis-release.jks`. Left (owner action): turn off USB debugging after testing (tracked as PENDING-ACTIONS O1).
+- **S2 (vault decrypt under backup passphrase):** added `VaultReEncryption.decryptVaultUnderBackupPhrase(byte[], char[])` — inverse of `encryptVaultUnderBackupPhrase`; enables decryption of vault data that was encrypted under the backup passphrase using PBKDF2 + AES-256-GCM. Created `VaultReEncryptionTest.java` with 5 tests covering round-trip, wrong password, short passwords, null data, and empty JSON.
+
 ## 2026-12-08 Release keystore, signed daily build, and backup encryption (S1, S2, S3)
 - **S3 (release keystore & signed daily build):** created `/data/home/.jarvis-keys/jarvis-release.jks` (alias `jarvis`, valid to 2126) referenced by `keystore.properties` (gitignored). `app/build.gradle` — `daily` build now uses `signingConfig signingConfigs.release` with `debuggable false`, `jniDebuggable false`; `release` is signed; `debug` remains on the debug keystore for testing only. `./gradlew :app:assembleDaily` produces a signed `app-daily.apk`; `signingReport` confirms it's signed with `jarvis-release.jks`. USB debugging off is a runtime phone setting after testing, not a code change.
 - **S2 (backup encryption & shared exclude list):**
