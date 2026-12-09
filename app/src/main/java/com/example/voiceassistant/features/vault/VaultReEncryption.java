@@ -1,12 +1,11 @@
 package com.example.voiceassistant.features.vault;
 
-import android.content.Context;
-import android.util.Log;
-
 import com.example.voiceassistant.features.durability.BackupCrypt;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.OutputStream;
 
 /**
@@ -19,8 +18,6 @@ import java.io.OutputStream;
  * the device-specific Keystore key.
  */
 public final class VaultReEncryption {
-    private static final String TAG = "VaultReEncryption";
-
     private VaultReEncryption() {}
 
     /**
@@ -33,7 +30,6 @@ public final class VaultReEncryption {
      */
     public static byte[] encryptVaultUnderBackupPhrase(byte[] vaultPlain, char[] backupPass) {
         if (vaultPlain == null || backupPass == null || backupPass.length < BackupCrypt.MIN_PASSWORD) {
-            Log.w(TAG, "Refusing to re-encrypt vault: missing plaintext or short backup passphrase");
             return null;
         }
         try {
@@ -47,7 +43,30 @@ public final class VaultReEncryption {
             }
             return baos.toByteArray();
         } catch (Exception e) {
-            Log.e(TAG, "Vault re-encryption under backup passphrase failed", e);
+            return null;
+        }
+    }
+
+    /**
+     * Decrypts vault data that was encrypted under the backup passphrase using PBKDF2 + AES-256-GCM
+     * (via {@link BackupCrypt}). Returns the plaintext bytes, or null if the data was not
+     * encrypted with this passphrase.
+     *
+     * @param vaultEncrypted  the vault data encrypted under backup passphrase
+     * @param backupPass      the owner's backup passphrase (min 8 chars)
+     * @return the plaintext vault JSON bytes, or null on failure/wrong password
+     */
+    public static byte[] decryptVaultUnderBackupPhrase(byte[] vaultEncrypted, char[] backupPass) {
+        if (vaultEncrypted == null || backupPass == null || backupPass.length < BackupCrypt.MIN_PASSWORD) {
+            return null;
+        }
+        try {
+            InputStream in = BackupCrypt.decrypting(new ByteArrayInputStream(vaultEncrypted), backupPass);
+            if (in == null) return null;
+            try (InputStream s = in) {
+                return s.readAllBytes();
+            }
+        } catch (Exception e) {
             return null;
         }
     }
