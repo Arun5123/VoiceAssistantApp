@@ -113,6 +113,13 @@ Tests that pin these:
 - Batch briefs and rules: `.jarvis-work/<batch>/BRIEF.md`; the current batch is 15 (`.jarvis-work/batch15/`); batch 14 log: `INTEGRATE.md`, `PHONE-TESTS.md`.
 - What to do next, for every session: `docs/PENDING-ACTIONS.md` (read first; move finished items to Done in the same piece of work).
 
+### perf-budget.sh
+- **Status**: ✅ Completed - Script converted from zsh to bash, fixed stat command for Linux compatibility
+- **Anchor line**: Shebang line `#!/bin/bash` and `stat -c %s` command for APK size measurement
+- **File**: `scripts/perf-budget.sh`
+- **Change**: Converted from zsh to bash (`#!/bin/bash`), fixed `stat` command for Linux (`stat -c %s` instead of `stat -f %z`), added signed-off file quoting; ready for release APK size monitoring with 5 MB growth threshold.
+- **Anchor line**: `stat -c %s "$APK"` command for measuring APK size
+
 ## 6. Build and test
 | Command | Use |
 |---|---|
