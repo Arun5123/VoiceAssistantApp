@@ -11,6 +11,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -166,13 +167,12 @@ public class SecureSettingsArchitectureTest {
         List<String> keys = writtenKeys("Settings.Secure.putString(c.getContentResolver(), Settings.Secure.LOCATION_MODE, \"3\");");
         assertEquals(1, keys.size());
         assertEquals("LOCATION_MODE", keys.get(0));
+    @Test
+    public void allowListContainsExpectedKeys() {
+        assertTrue("ALLOWED_KEYS should not be empty", ALLOWED_KEYS.length > 0);
+        assertTrue("ALLOWED_KEYS should contain ENABLED_ACCESSIBILITY_SERVICES", Arrays.asList(ALLOWED_KEYS).contains("ENABLED_ACCESSIBILITY_SERVICES"));
+        assertTrue("ALLOWED_KEYS should contain ACCESSIBILITY_ENABLED", Arrays.asList(ALLOWED_KEYS).contains("ACCESSIBILITY_ENABLED"));
+        assertTrue("ALLOWED_KEYS should contain LISTENERS", Arrays.asList(ALLOWED_KEYS).contains("LISTENERS"));
     }
-}
 
-@Test
-public void allowListContainsExpectedKeys() {
-    assertTrue("ALLOWED_KEYS should not be empty", ALLOWED_KEYS.length > 0);
-    assertTrue("ALLOWED_KEYS should contain ENABLED_ACCESSIBILITY_SERVICES", Arrays.asList(ALLOWED_KEYS).contains("ENABLED_ACCESSIBILITY_SERVICES"));
-    assertTrue("ALLOWED_KEYS should contain ACCESSIBILITY_ENABLED", Arrays.asList(ALLOWED_KEYS).contains("ACCESSIBILITY_ENABLED"));
-    assertTrue("ALLOWED_KEYS should contain LISTENERS", Arrays.asList(ALLOWED_KEYS).contains("LISTENERS"));
 }
