@@ -28,7 +28,7 @@ public class OutsideEffectArchitectureTest {
     /** Not ported in this workstream (file owned elsewhere, or not a voice path): path -> why. */
     static final Map<String, String> KNOWN = new LinkedHashMap<>();
 
-    static {
+        static {
         KNOWN.put("activities/SettingsActivity.java", "a button the user taps on screen, not a voice path");
         KNOWN.put("services/AssistantAccessibilityService.java", "low-level press-send helper; its callers hold the permit");
         KNOWN.put("assist/MessagingApps.java", "low-level chat opener; its callers hold the permit");
@@ -47,30 +47,18 @@ public class OutsideEffectArchitectureTest {
         KNOWN.put("features/shop/ShopEngine.java", "add to cart: shop (B4) adopts the API, NEEDS N7");
         KNOWN.put("features/shop/ShopFeature.java", "add to cart: shop (B4) adopts the API, NEEDS N7");
         KNOWN.put("features/shop/CartGate.java", "batch 15 D6: the add-to-cart on/off switch; only the words, never a press");
-        KNOWN.put("features/shop/ShopFeature.java", "handles add to cart via voice commands; needs spoken-yes permit");
         KNOWN.put("features/shop/ShopCart.java", "Add to cart via ShopEngine; shared with voice flow");
         KNOWN.put("features/shop/ShopIntent.java", "parses add to cart switch; needs conversation");
         KNOWN.put("features/shop/CartCheck.java", "verifies cart change; no action");
         KNOWN.put("features/shop/ShopActivity.java", "row's Add to cart button; owner's tap");
         KNOWN.put("features/shop/ShopScreen.java", "taps safe button; refuses pay");
         KNOWN.put("features/shop/AddReport.java", "result report; no action");
-        KNOWN.put("features/shop/ShopFeature.java", "handles add to cart via voice commands; needs spoken-yes permit");
-        KNOWN.put("features/shop/ShopCart.java", "Add to cart via ShopEngine; shared with voice flow");
-        KNOWN.put("features/shop/ShopIntent.java", "parses add to cart switch; needs conversation");
-        KNOWN.put("features/shop/CartCheck.java", "verifies cart change; no action");
-        KNOWN.put("features/shop/ShopActivity.java", "row's Add to cart button; owner's tap");
-        KNOWN.put("features/shop/ShopScreen.java", "taps safe button; refuses pay");
-        KNOWN.put("features/shop/AddReport.java", "result report; no action");
-        KNOWN.put("features/shop/ShopIntent.java", "batch 15 D6: parses the 'add to cart' switch and follow-up phrases; never presses");
-        KNOWN.put("features/shop/ShopCart.java", "add to cart (batch 14f): runs only on the owner's explicit pick (\"add number 2 to the cart\" or the row's tap); presses only an exact Add to cart, never Buy/Pay");
-        KNOWN.put("features/shop/ShopActivity.java", "add to cart (batch 14f): the row's Add to cart button is the owner's tap");
-        KNOWN.put("features/shop/AddReport.java", "add to cart (batch 14f): only words for the honest result report, no action");
-        KNOWN.put("features/shop/CartCheck.java", "add to cart (batch 14f): reads the screen to verify the cart changed, no action");
         KNOWN.put("features/sheets/SheetsFiles.java", "share chooser: the voice path (SheetsFeature) asks Confirm.ask with the permit; the on-screen Share button is a tap");
         KNOWN.put("features/safety/SafetyDevice.java", "SOS (decision 11 safety set): exempt by design, its own confirmation");
         KNOWN.put("features/safety/SmsDelivery.java", "SOS (decision 11 safety set): exempt by design");
         KNOWN.put("features/payguard/StepAside.java", "pure planner: it decides only and carries nothing out (no send, call or UPI launch); its caller performs the step-aside");
     }
+
 
     @Test
     public void everyOutsideEffectGoesThroughTheSpokenYesPermitOrIsListed() throws IOException {
