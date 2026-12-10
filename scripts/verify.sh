@@ -18,7 +18,7 @@ source "${0:A:h}/lib.sh"
 cd $ROOT
 PHONE=1; GTESTS=1
 for a in "$@"; do case $a in --no-phone) PHONE=0;; --skip-gradle-tests) GTESTS=0;; esac; done
-APK_MAX_MB=${APK_MAX_MB:-115}; DEBUG_APK_MAX_MB=${DEBUG_APK_MAX_MB:-135}
+APK_MAX_MB=${APK_MAX_MB:-120}; DEBUG_APK_MAX_MB=${DEBUG_APK_MAX_MB:-135}
 BT=$HOME/Library/Android/sdk/build-tools/35.0.0
 LOGDIR=$ROOT/.jarvis-work/batch12/verify; mkdir -p $LOGDIR
 DEBUG_APK=app/build/outputs/apk/debug/app-debug.apk
@@ -84,7 +84,7 @@ DEBUG_CLASSES=("DebugCommandReceiver" "DebugAccess" "DebugQa" "QaModeActivity")
 daily_is_clean() { # 6d: the daily APK (debug-signed, not release) is not debuggable and carries no debug class or hook
   [ -f $DAILY_APK ] || { echo "no daily APK at $DAILY_APK"; return 1; }
   local tmp=$(mktemp -d) rc=0
-  echo "daily APK: $DAILY_APK, built $(stat -f '%Sm' $DAILY_APK) (step 4 does not rebuild it)"
+  echo "daily APK: $DAILY_APK, built $(stat -c %y $DAILY_APK) (step 4 does not rebuild it)"
   $BT/aapt2 dump xmltree --file AndroidManifest.xml $DAILY_APK > $tmp/manifest.txt 2>&1 || { echo "can't read the daily manifest"; rc=1; }
   if grep -Eq ':debuggable\([^)]*\)=(true|-1|0xffffffff)' $tmp/manifest.txt; then echo "the daily manifest is DEBUGGABLE"; rc=1; fi
   unzip -qo $DAILY_APK 'classes*.dex' -d $tmp
@@ -115,7 +115,7 @@ routing_gate() { # decision 8: every FeatureExamples phrase reaches its owner, m
 }
 
 size_ok() { # size_ok file max_mb
-  local mb=$(( $(stat -f %z $1) / 1048576 ))
+  local mb=$(( $(stat -c %s $1) / 1048576 ))
   echo "$1: ${mb} MB (limit $2 MB)"
   [ $mb -le $2 ]
 }

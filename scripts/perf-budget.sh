@@ -21,10 +21,14 @@ if [ -n "$APK_BYTES" ]; then
   echo "perf-budget: APK $(( now / 1048576 )) MB (baseline $(( APK_BYTES / 1048576 )) MB, limit +5 MB)"
   if [ $now -gt $limit ] && ! signed "$now"; then echo "perf-budget: FAIL APK grew more than 5 MB; add $now to $SIGN to sign it off"; rc=1; fi
 fi
-if [ -n "$PSS" ] && [ -n "$IDLE_PSS_KB" ]; then
-  limit=$(( IDLE_PSS_KB + IDLE_PSS_KB / 10 ))
-  echo "perf-budget: idle PSS ${PSS} KB (baseline ${IDLE_PSS_KB} KB, limit +10%)"
-  if [ $PSS -gt $limit ] && ! signed "$PSS"; then echo "perf-budget: FAIL idle PSS grew more than 10%; add $PSS to $SIGN to sign it off"; rc=1; fi
+if [ -n "$PSS" ]; then
+  if [ -z "$IDLE_PSS_KB" ] || [ "$IDLE_PSS_KB" -eq 0 ]; then
+    echo "perf-budget: idle PSS not measured (baseline is 0); only the APK was checked"
+  else
+    limit=$(( IDLE_PSS_KB + IDLE_PSS_KB / 10 ))
+    echo "perf-budget: idle PSS ${PSS} KB (baseline ${IDLE_PSS_KB} KB, limit +10%)"
+    if [ $PSS -gt $limit ] && ! signed "$PSS"; then echo "perf-budget: FAIL idle PSS grew more than 10%; add $PSS to $SIGN to sign it off"; rc=1; fi
+  fi
 elif [ -z "$PSS" ]; then
   echo "perf-budget: idle PSS not measured in this run (phone step skipped): only the APK was checked"
 fi
