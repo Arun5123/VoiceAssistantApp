@@ -167,6 +167,8 @@ public class SecureSettingsArchitectureTest {
         List<String> keys = writtenKeys("Settings.Secure.putString(c.getContentResolver(), Settings.Secure.LOCATION_MODE, \"3\");");
         assertEquals(1, keys.size());
         assertEquals("LOCATION_MODE", keys.get(0));
+    }
+
     @Test
     public void allowListContainsExpectedKeys() {
         assertTrue("ALLOWED_KEYS should not be empty", ALLOWED_KEYS.length > 0);
