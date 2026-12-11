@@ -15,6 +15,8 @@ import java.util.TimeZone;
 public final class JarvisClock {
     private JarvisClock() {}
 
+    public static final ZoneId IST = ZoneId.of("Asia/Kolkata");
+
     public static long millis() {
         return System.currentTimeMillis();
     }
@@ -30,7 +32,7 @@ public final class JarvisClock {
     }
 
     public static Calendar calendar() {
-        return Calendar.getInstance();
+        return Calendar.getInstance(TimeZone.getTimeZone("Asia/Kolkata"));
     }
 
     public static Calendar calendar(TimeZone tz) {
@@ -42,7 +44,7 @@ public final class JarvisClock {
     }
 
     public static LocalDate today() {
-        return LocalDate.now();
+        return LocalDate.now(IST);
     }
 
     public static LocalDate today(ZoneId zone) {

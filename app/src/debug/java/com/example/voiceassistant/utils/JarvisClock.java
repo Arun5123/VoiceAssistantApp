@@ -20,6 +20,7 @@ public final class JarvisClock {
     public static final long MAX_MS = 30L * 60_000L;
     /** The furthest a fake "now" may lie ahead of the real one. */
     public static final long MAX_AHEAD_MS = 14L * 24 * 3_600_000L;
+    public static final ZoneId IST = ZoneId.of("Asia/Kolkata");
 
     private static volatile long offset;
     private static volatile long expiresAt;
@@ -124,7 +125,7 @@ public final class JarvisClock {
     }
 
     public static Calendar calendar() {
-        Calendar c = Calendar.getInstance();
+        Calendar c = Calendar.getInstance(TimeZone.getTimeZone("Asia/Kolkata"));
         c.setTimeInMillis(millis());
         return c;
     }
@@ -140,7 +141,7 @@ public final class JarvisClock {
     }
 
     public static LocalDate today() {
-        return now(ZoneId.systemDefault()).toLocalDate();
+        return now(IST).toLocalDate();
     }
 
     public static LocalDate today(ZoneId zone) {

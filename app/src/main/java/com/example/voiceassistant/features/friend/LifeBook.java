@@ -1,5 +1,6 @@
 package com.example.voiceassistant.features.friend;
 
+import com.example.voiceassistant.utils.JarvisClock;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
@@ -152,6 +153,6 @@ final class LifeBook {
 
     /** 19:10 on the given day: when a follow-up for that day is due (the evening tick). */
     static long eveningOf(LocalDate day) {
-        return day.atTime(EVENING_HOUR, EVENING_MINUTE).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli();
+        return day.atTime(EVENING_HOUR, EVENING_MINUTE).atZone(JarvisClock.IST).toInstant().toEpochMilli();
     }
 }
