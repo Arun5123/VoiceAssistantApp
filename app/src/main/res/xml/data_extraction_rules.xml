@@ -6,17 +6,11 @@
      Only settings NOT in the excluded lists may transfer. -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- Include list of harmless settings only (no personal data allowed);
-             matches BackupConstants.EXCLUDED_DIRS and EXCLUDED_PREFS.
-             Only settings NOT in the excluded lists may transfer. -->
-        <!-- Only include truly harmless settings; all others are excluded via EXCLUDED_PREFS -->
-        <include domain="sharedpref" path="VoiceAssistantPrefs.xml" />
+        <!-- Intentionally empty: VoiceAssistantPrefs.xml contains personal data
+             (owner_name, home_city, wake words) and must not leave the device. -->
     </cloud-backup>
     <device-transfer>
-        <!-- Include list of harmless settings only (no personal data allowed);
-             matches BackupConstants.EXCLUDED_DIRS and EXCLUDED_PREFS.
-             Only settings NOT in the excluded lists may transfer. -->
-        <!-- Only include truly harmless settings; all others are excluded via EXCLUDED_PREFS -->
-        <include domain="sharedpref" path="VoiceAssistantPrefs.xml" />
+        <!-- Intentionally empty: VoiceAssistantPrefs.xml contains personal data
+             (owner_name, home_city, wake words) and must not leave the device. -->
     </device-transfer>
 </data-extraction-rules>
