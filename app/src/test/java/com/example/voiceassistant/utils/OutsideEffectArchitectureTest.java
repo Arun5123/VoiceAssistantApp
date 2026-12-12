@@ -28,7 +28,7 @@ public class OutsideEffectArchitectureTest {
     /** Not ported in this workstream (file owned elsewhere, or not a voice path): path -> why. */
     static final Map<String, String> KNOWN = new LinkedHashMap<>();
 
-        static {
+    static {
         KNOWN.put("activities/SettingsActivity.java", "a button the user taps on screen, not a voice path");
         KNOWN.put("services/AssistantAccessibilityService.java", "low-level press-send helper; its callers hold the permit");
         KNOWN.put("assist/MessagingApps.java", "low-level chat opener; its callers hold the permit");
@@ -57,6 +57,13 @@ public class OutsideEffectArchitectureTest {
         KNOWN.put("features/safety/SafetyDevice.java", "SOS (decision 11 safety set): exempt by design, its own confirmation");
         KNOWN.put("features/safety/SmsDelivery.java", "SOS (decision 11 safety set): exempt by design");
         KNOWN.put("features/payguard/StepAside.java", "pure planner: it decides only and carries nothing out (no send, call or UPI launch); its caller performs the step-aside");
+        KNOWN.put("assist/EmailDraftFlow.java", "email draft: voice path uses ConversationState permit (confirmClaim); the on-screen Send button is a tap");
+        KNOWN.put("assist/MessageFlow.java", "message send: voice path uses ConversationState permit (confirmClaim); the on-screen Send button is a tap");
+        KNOWN.put("assist/WhatsAppVoice.java", "WhatsApp voice: voice path uses ConversationState permit; the on-screen Send button is a tap");
+        KNOWN.put("features/FeatureExamples.java", "help catalogue: contains \"add to cart\" phrases as help text only, no action");
+        KNOWN.put("features/vision/VisionActivity.java", "on-screen buttons: Write email / Open in messages launch intents; the voice path (ScannedCode) asks Confirm.ask with the permit");
+        KNOWN.put("utils/ConversationState.java", "the permit logic itself: defines Spec.confirm for outside effects, no outside effect here");
+        KNOWN.put("utils/SpeechProcessor.java", "router: places calls using ConversationState.Permit (placeCall); the ACTION_DIAL fallback is a tap");
     }
 
 
