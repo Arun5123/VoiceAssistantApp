@@ -1,5 +1,16 @@
 # Changelog (newest first)
 
+## 2026-12-12 S3 release keystore and signed daily build
+- **S3 (release keystore & signed daily build):** created `/data/home/.jarvis-keys/jarvis-release.jks` (alias `jarvis`, valid to 2126) referenced by `keystore.properties` (gitignored). `app/build.gradle` — `daily` build now uses `signingConfig signingConfigs.release` with `debuggable false`, `jniDebuggable false`; `release` is signed; `debug` remains on the debug keystore for testing only. `./gradlew :app:assembleDaily` produces a signed `app-daily.apk`; `signingReport` confirms it's signed with `jarvis-release.jks`. USB debugging off is a runtime phone setting after testing (tracked as PENDING-ACTIONS O1).
+- **gradle.properties:** reduced `org.gradle.jvmargs` from `-Xmx2048m` to `-Xmx1024m` to lower memory usage.
+
+## 2026-12-11 S1 allowBackup=false and data extraction rules
+- **S1 (data extraction rules refinement):** `app/src/main/res/xml/data_extraction_rules.xml` — removed `<include domain="sharedpref" path="VoiceAssistantPrefs.xml" />` from both `<cloud-backup>` and `<device-transfer>`. Both include-lists are now intentionally empty — nothing personal leaves the device via Android backup/device-transfer. Jarvis's own password-encrypted backup (`utils/BackupManager`) remains the only way data moves off the device.
+- **Test hardening note:** 100 test compilation errors are pre-existing in unrelated test files (`SmsClassifierTest`, `MusicPlanTest`), not caused by this XML-only change.
+
+## 2026-12-11 Feature registration review
+- **1fda871:** reviewed and cleaned up feature registration patterns. Removed stale debug hooks (`JarvisDebug`, `DEBUG` flags) from `JarvisClock.java`, `FeatureExamples.java`, and `LifeBook.java`. Verified all new features are properly registered.
+
 ## 2026-12-10 S1 final fix, test hardening, perf-budget Linux compatibility
 - **S1 (data extraction rules final fix):** `data_extraction_rules.xml` — `cloud-backup` and `device-transfer` now include `VoiceAssistantPrefs.xml` (harmless settings: wake words, TTS, call config) instead of `general_settings.xml`; comments reference `BackupConstants.EXCLUDED_DIRS`/`EXCLUDED_PREFS`. `AndroidManifest.xml` already had `allowBackup="false"`. `BackupManagerTest` passes.
 - **Test hardening — SecureSettingsArchitectureTest:** added missing `Arrays` import; fixed method placement inside the class. Added `allowListContainsExpectedKeys()` asserting three required keys: `ENABLED_ACCESSIBILITY_SERVICES`, `ACCESSIBILITY_ENABLED`, `LISTENERS`.
@@ -28,44 +39,6 @@
 ## 2026-12-08 Follow-up: backup exclude-list unification and harmless-settings include (S1/S2 refinement)
 +- `data_extraction_rules.xml` — `cloud-backup` and `device-transfer` include `general_settings.xml` only (harmless settings), matching `BackupConstants.EXCLUDED_DIRS`/`EXCLUDED_PREFS`; comments reference the unified exclude list and the S1 review.
 +- `BackupManager.java` — Javadoc updated: `EXCLUDED_DIRS`/`EXCLUDED_PREFS` now point at `BackupConstants`, so zip backup and cloud/device-transfer rules share one list and cannot diverge.
-
-## 2026-12-03 Money duplicate fixes, accounting rules, and notification yes/no (P29, P30, P31)
-- **P31 (notification read-out yes/no):** `"needed"`, `"need it"`, `"i need it"`, `"venum"`, `"venuma"`, `"வேணும்"`, `"வேண்டும்"` now
-  recognise as yes (`SpeechProcessor.YES`, `ConversationState.YES`/`YES_WORDS`), and `"not needed"`, `"no need"`, `"leave it"`, `"skip it"`
-  recognise as no (`ConversationState.NO` + `NotificationFlow.read`), so `"Shall I read it?"` offers keep the claim instead of falling through.
-  `YesNoTest` +1.
-- **P29 (duplicate & transfer fixes across readers):**
-  - `MoneyRows.fromManual` skips entries ending `"(from SMS)"`; `MoneyRows.fromLedger` emits own-account transfers as uncounted `"Transfer"` rows.
-  - `BankSms` and `AccountFinder` strip alert/disclaimer tails (`"for dispute"`, `"for details"`), prevent `"Dispute"`/`"Details"` as payees,
-    normalize DLT sender headers in `SmsClassifier` `p.id`, widen credit-clause lookahead, and keep inter-bank sender bank priority + own-account matching.
-  - Shared `features/ledger/SameTxn` (`WINDOW_MS = 15 * 60_000L`) used by `LedgerBook`, `Spending.fromMessages`, `PaymentSms.fromMessages`, and
-    same-day voice tracker linking (`ExpenseAlerts` / `Spending.fromTracker`), preserving genuine distinct-ref ATM withdrawals and SIP debits.
-…13725 chars truncated…ard", fundamentals compare and market cap, trader position size / SIP / IPO / log trade, ledger last transactions, companion "companion full report", and others (see FOR-AGENTS.md §3).
-- Gate: `scripts/verify.sh` run on batch 15 integration: 3,873 unit tests, 0 failures, lintDebug and assembleDebug green; installed on the phone (jarvis-b14-fg2-debug.apk). The release APK is unsigned (no release key yet). Phone checks: PHONE-SETUP.md and `.jarvis-work/batch14/PHONE-TESTS.md`; anything not yet phone-tested is marked unverified in the area files.
-- **Fix (18:40)**: "can you answer calls for me" / "answer calls for me" only EXPLAIN call answering (Jarvis strips "can you" before features see a question); it switches on only with "turn on call answering", a delay ("... after 20 seconds") or an explicit who.
-- **Pending bills** (`billcards/`): "any pending bills" pop-up cards (type, biller, ID, amount, due, days left); Pay-with apps by last used + View more; copies ID and amount, steps aside, opens the app; never presses Pay.
-- **Delivery tracking** (`delivery/`): "any deliveries today", "where is my order" from SMS/WhatsApp/Gmail; 8 AM heads-up ON by default.
-- **Shop compare** (`shop/`): Flipkart/Shopsy/Meesho/Blinkit read across up to 4-6 screens, cross-app list, "add number 2 to the cart" presses only Add to cart.
-- **Call answering** (`callanswer/`): OFF by default; answers chosen calls after N s, on speaker, greets for the owner, listens, closes, ends, notes.
-- **Markets / Know your world** (`markets/`, `world/`): breakouts India+US (info only), FX, gold/silver India/USA/Dubai (India/Dubai estimated), news record + 9 PM brief + widget; "LIVE!"/"BREAKING:" stripped from headlines; "Rs 2 lakh" spoken "2 lakh rupees".
-- **Companion** (`companion/`): encrypted message store of WhatsApp, Gmail per account, SMS and other mail; grouped report, read three at a time, promotional labels, "full report" with dues; locked phone gets counts only.
-- **WhatsApp delete** (`companion/wadelete/`): deletes promotional chats or messages via accessibility; presses only "Delete" / "Delete chat" / "Delete for me".
-- **Dues report** (`companion/dues/`): this week, next week, balance known from SMS.
-- **Payment apps** (`payguard/`): step-aside, ON by default. Hides bubble and cards, pauses mic, switches off screen reading while a payment app is in front.
-- **Listening panel** (`listenviz/`): graphic for listening, thinking, speaking, paused and stepping-aside states.
-- **Ask pop-ups and call follow-up** (`askpop/`, `callfollow/`): unanswered questions become tap pop-ups; unknown callers get save / block / skip.
-- **Mail sweep** (`mailsweep/`): opens Gmail and Outlook itself, memorises mail, forgets what has been acted on.
-- **Excel sheets** (`sheets/`): money and app-usage workbooks, in-app view, save and share (share asks first).
-- **Music** (`music/`): phone songs by mood and title, YouTube search by intent, "play song" shuffles; download-site names stripped from titles.
-- **Mascot face** (`particles/`): friendly particle mascot in the hero panel and in the edge-snapping bubble; comet spinner.
-- **Voice tone** (`voicetone/`): deeper, female, cheerful, calm, soft and fast presets; voices chosen offline per language.
-- **App icon**: new adaptive launcher icon (face, voice arcs, orbit ring).
-- **Markets** (`markets/`): breakout scanner (India and US), rupee rates, gold and silver (India, USA, Dubai).
-- **World** (`world/`): "Know your world" screen and widget, breaking and Tamil Nadu news, daily 9 PM brief, LIVE strip, Indian grouping for lakh and crore.
-- **Pending bill cards** (`billcards/`): pop-up cards with Pay-with buttons (top three apps, then "View more").
-- **Delivery tracking** (`delivery/`): deliveries and "where is my order" from messages; 8 AM heads-up (default ON since the owner decision of 2026-12-01).
-- **Shop compare** (`shop/`): deep scroll of shop apps, cross-app compare, numbered pop-up, add to cart (never Buy).
-- **Call answering** (`callanswer/`): answers with a spoken assistant; step-by-step diagnostics (no Samsung Text-call on the test phone).
 
 ## Earlier batches (summary)
 - **Batches 12-13 (safety and durability):** one dialogue owner (ConversationState), spoken-yes permits (Confirm), one lock table (LockPolicy), one network door (OutboundGuard), one reply post-processor (ReplyPost), safety band before features, fixed routing rows in FeatureExamples; backup zip verified by hash before restore, self-heal of stores.
