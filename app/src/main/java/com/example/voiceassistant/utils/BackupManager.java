@@ -26,6 +26,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
+import java.util.Collections;
 
 /**
  * Backs up everything Jarvis keeps (settings, notes, lists, expenses, reminders, memories: all in
@@ -58,13 +59,13 @@ public final class BackupManager {
      * vault/ is encrypted with a Keystore key that never leaves this phone, so a copy could not be opened elsewhere.
      */
     /** Folders under files/ that never go into the backup zip. Shared with {@link BackupConstants#EXCLUDED_DIRS}. */
-    static final Set<String> EXCLUDED_DIRS = BackupConstants.EXCLUDED_DIRS;
+    static final Set<String> EXCLUDED_DIRS = Collections.unmodifiableSet(new HashSet<>(BackupConstants.EXCLUDED_DIRS));
     /**
      * Preference files that stay on this phone: saved cards, call answering, the flight recorder, the misses list, and the
      * find-my-phone code, wrong-code counters and request history (review S10).
      */
     /** Preference files that stay on this phone. Shared with {@link BackupConstants#EXCLUDED_PREFS}. */
-    static final Set<String> EXCLUDED_PREFS = BackupConstants.EXCLUDED_PREFS;
+    static final Set<String> EXCLUDED_PREFS = Collections.unmodifiableSet(new HashSet<>(BackupConstants.EXCLUDED_PREFS));
 
     /**
      * Writes a password-encrypted backup to Downloads; returns where it went ("Download/Jarvis-backup-....jvbk"), or
