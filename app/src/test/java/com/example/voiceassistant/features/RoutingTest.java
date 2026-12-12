@@ -333,7 +333,8 @@ public class RoutingTest {
     /** A bare "good morning" starts the morning check-in before noon and is the plain hello after. */
     @Test
     public void goodMorningDependsOnTheHour() {
-        int hour = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+        int hour = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("Asia/Kolkata"))
+                .get(java.util.Calendar.HOUR_OF_DAY);
         String got = firstMatch(prepare("good morning"), false);
         if (hour >= 4 && hour < 12) assertTrue("got " + got, "MorningFeature".equals(got));
         else assertTrue("got " + got, got == null);
