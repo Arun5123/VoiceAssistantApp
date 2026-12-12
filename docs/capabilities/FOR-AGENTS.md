@@ -106,6 +106,55 @@ Tests that pin these:
 - **Change**: Updated to reference S2 and shared exclude list via `BackupConstants`.
 - **Anchor line**: XML elements referencing the exclude list and backup rules
 
+### data_extraction_rules.xml (Dec 11 S1 refinement)
+- **Status**: ✅ Completed - Include lists made intentionally empty; VoiceAssistantPrefs.xml contains personal data
+- **Anchor line**: Comment "Intentionally empty: VoiceAssistantPrefs.xml contains personal data (owner_name, home_city, wake words) and must not leave the device."
+- **File**: `app/src/main/res/xml/data_extraction_rules.xml`
+- **Change**: Removed `<include domain="sharedpref" path="VoiceAssistantPrefs.xml" />` from both `<cloud-backup>` and `<device-transfer>`; both include-lists are now intentionally empty — nothing personal leaves the device via Android backup/device-transfer.
+- **Anchor line**: Empty `<cloud-backup>` and `<device-transfer>` elements with explanatory comments
+
+### gradle.properties
+- **Status**: ✅ Completed - Reduced JVM heap from 2048m to 1024m
+- **Anchor line**: `org.gradle.jvmargs=-Xmx1024m -Dfile.encoding=UTF-8`
+- **File**: `gradle.properties`
+- **Change**: Reduced `org.gradle.jvmargs` from `-Xmx2048m` to `-Xmx1024m` to lower memory usage.
+- **Anchor line**: `org.gradle.jvmargs=-Xmx1024m -Dfile.encoding=UTF-8`
+
+### RoutingTest.java
+- **Status**: ✅ Completed - Fixed timezone to Asia/Kolkata for deterministic tests
+- **Anchor line**: `Calendar.getInstance(TimeZone.getTimeZone("Asia/Kolkata"))`
+- **File**: `app/src/test/java/com/example/voiceassistant/features/RoutingTest.java`
+- **Change**: Changed `Calendar.getInstance()` to use `TimeZone.getTimeZone("Asia/Kolkata")` so routing tests are deterministic regardless of CI machine timezone.
+- **Anchor line**: `java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("Asia/Kolkata"))`
+
+### JarvisClock.java (debug & release)
+- **Status**: ✅ Completed - Added IST timezone constant; all calendar/date operations now use IST
+- **Anchor line**: `public static final ZoneId IST = ZoneId.of("Asia/Kolkata");`
+- **File**: `app/src/debug/java/com/example/voiceassistant/utils/JarvisClock.java` and `app/src/release/java/com/example/voiceassistant/utils/JarvisClock.java`
+- **Change**: Added `IST` constant; `calendar()`, `today()` now use IST instead of system default. Ensures consistent date/time for features (LifeBook evening follow-ups, etc.) regardless of device timezone.
+- **Anchor line**: `return day.atTime(EVENING_HOUR, EVENING_MINUTE).atZone(JarvisClock.IST).toInstant().toEpochMilli();` in LifeBook.java
+
+### verify.sh
+- **Status**: ✅ Completed - Fixed stat commands for Linux compatibility, raised APK size threshold
+- **Anchor line**: `stat -c %s` for APK size, `stat -c %y` for timestamp
+- **File**: `scripts/verify.sh`
+- **Change**: Fixed `stat -c %s` for APK size measurement (was macOS `stat -f %z`), fixed `stat -c %y` for timestamp, raised `APK_MAX_MB` from 115 to 120.
+- **Anchor line**: `APK_MAX_MB=120` and `stat -c %s "$APK"` / `stat -c %y "$APK"`
+
+### FeatureExamples.java (backup file removed)
+- **Status**: ✅ Completed - Stale backup file removed
+- **Anchor line**: File `app/src/main/java/com/example/voiceassistant/features/FeatureExamples.java.bak` deleted
+- **File**: `app/src/main/java/com/example/voiceassistant/features/FeatureExamples.java.bak`
+- **Change**: Deleted stale backup file `FeatureExamples.java.bak` from the source tree.
+- **Anchor line**: File deletion confirmed in commit 1fda871
+
+### DebugCommandReceiver & QaModeActivity (debug manifest removed)
+- **Status**: ✅ Completed - Stale debug manifest removed
+- **Anchor line**: File `app/src/debug/AndroidManifest.xml.bak` deleted
+- **File**: `app/src/debug/AndroidManifest.xml.bak`
+- **Change**: Deleted stale backup file `AndroidManifest.xml.bak` from debug sources.
+- **Anchor line**: File deletion confirmed in commit 1fda871
+
 ### AndroidManifest.xml
 - **File**: `app/src/main/AndroidManifest.xml`
 - **Change**: Confirmed `allowBackup="false"` (already set).
