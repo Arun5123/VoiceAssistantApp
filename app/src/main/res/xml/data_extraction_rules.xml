@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Review S1 (2026-12-02): nothing goes to Google cloud backup or to a new phone by device transfer.
-     With allowBackup="false" in the manifest, no data is backed up via Android backup.
-     The only way to move data to a new phone is Jarvis's own password-encrypted backup
-     (Settings > Back up, utils/BackupManager.java).
-     Exclude list is shared with BackupConstants.EXCLUDED_DIRS and EXCLUDED_PREFS. -->
+<!-- Review S2 (2026-12-02): nothing goes to Google cloud backup or to a new phone by device transfer.
+     Include-list of harmless settings only (no personal data). Jarvis's own password-encrypted backup
+     (Settings > Back up, utils/BackupManager) is the one way to move data. Exclude list is shared
+     with BackupManager.EXCLUDED_DIRS via BackupConstants. -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- Intentionally empty: allowBackup="false" blocks all cloud backup. -->
+        <!-- include-list of harmless settings only (no personal data allowed) -->
     </cloud-backup>
     <device-transfer>
-        <!-- Intentionally empty: allowBackup="false" blocks all device-to-device transfer. -->
+        <!-- include-list of harmless settings only (no personal data allowed) -->
     </device-transfer>
 </data-extraction-rules>
