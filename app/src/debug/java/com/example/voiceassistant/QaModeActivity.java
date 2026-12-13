@@ -27,7 +27,7 @@ public class QaModeActivity extends Activity {
         TextView state = new TextView(this);
         on.setOnClickListener(v -> {
             DebugQa.handle(this, new Intent().putExtra("qa", "on"));
-            state.setText("Asked: see logcat tag JarvisDebug (refused if not charging).");
+            state.setText("Asked: see logcat tag (refused if not charging).");
         });
         off.setOnClickListener(v -> {
             DebugQa.handle(this, new Intent().putExtra("qa", "off"));
