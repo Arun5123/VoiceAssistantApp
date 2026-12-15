@@ -1,4 +1,5 @@
 package com.example.voiceassistant.features;
+import org.robolectric.Shadows;
 
 import static org.junit.Assert.assertTrue;
 
@@ -19,6 +20,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
+@RunWith(org.robolectric.RobolectricTestRunner.class)
  * Replays every scripted dialogue file in resources/dialogues: bugs.dlg (BUG-1..34), journeys.dlg (the developer,
  * trader and easy-mode days and the friend's follow-up day, on the fake clock) and tamil.dlg (Tamil and Tanglish
  * text-to-intent). The files are found by listing the folder, so a new .dlg file runs without a code change, and a
