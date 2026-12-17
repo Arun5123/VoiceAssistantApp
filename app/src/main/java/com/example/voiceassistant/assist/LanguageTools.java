@@ -18,6 +18,7 @@ import com.google.mlkit.nl.translate.TranslatorOptions;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.function.LongSupplier;
 
 /**
  * On-device language features from Google ML Kit: Tamil<->English translation (the language
@@ -77,6 +78,9 @@ public final class LanguageTools {
         private double movingAvg50 = -1;
         private double movingAvg95 = -1;
         private long trendDirection = 0;
+        
+        /** Clock supplier for testability (defaults to System.currentTimeMillis). */
+        private final java.util.function.LongSupplier clock;
 
         public Latency() {
             this(DEFAULT_RING_SIZE, DEFAULT_WINDOW_MS);
@@ -87,6 +91,16 @@ public final class LanguageTools {
             this.windowMs = Math.max(1, windowMs);
             this.ring = new long[this.ringSize];
             this.timestamps = new long[this.ringSize];
+            this.clock = System::currentTimeMillis;
+        }
+        
+        /** Constructor with explicit clock for testability. */
+        public Latency(int ringSize, long windowMs, java.util.function.LongSupplier clock) {
+            this.ringSize = Math.max(1, ringSize);
+            this.windowMs = Math.max(1, windowMs);
+            this.ring = new long[this.ringSize];
+            this.timestamps = new long[this.ringSize];
+            this.clock = clock;
         }
         
         /** Create an instance with persistence enabled. */
@@ -171,7 +185,7 @@ public final class LanguageTools {
                 saveToPrefs();
                 return;
             }
-            long now = System.currentTimeMillis();
+            long now = clock.getAsLong();
             ring[next] = ms;
             timestamps[next] = now;
             next = (next + 1) % ring.length;
@@ -232,7 +246,7 @@ public final class LanguageTools {
         /** Count of measurements within the configured time window. */
         public synchronized int countInWindow() {
             if (n == 0) return 0;
-            long now = System.currentTimeMillis();
+            long now = clock.getAsLong();
             long cutoff = now - windowMs;
             int count = 0;
             for (int i = 0; i < n; i++) {
@@ -244,7 +258,7 @@ public final class LanguageTools {
         
         /** Average latency within the time window, or -1 if no data. */
         public synchronized double averageInWindow() {
-            long now = System.currentTimeMillis();
+            long now = clock.getAsLong();
             long cutoff = now - windowMs;
             long sum = 0;
             int count = 0;
@@ -260,7 +274,7 @@ public final class LanguageTools {
         
         /** p-th percentile within the time window, or -1 if no data. */
         public synchronized long percentileInWindow(int p) {
-            long now = System.currentTimeMillis();
+            long now = clock.getAsLong();
             long cutoff = now - windowMs;
             int windowCount = 0;
             for (int i = 0; i < n; i++) {
