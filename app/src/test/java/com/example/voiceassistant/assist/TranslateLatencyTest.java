@@ -62,7 +62,7 @@ public class TranslateLatencyTest {
     public void windowedStatistics() {
         // Test with controlled clock for deterministic results
         long[] now = {1000L};
-        LongSupplier clock = now::get;
+        LongSupplier clock = () -> now[0];
         LanguageTools.Latency l = new LanguageTools.Latency(100, 50, clock); // 50ms window
         l.record(100, true); // timestamp 1000
         now[0] = 1020;       // 20ms later - still in window
@@ -80,7 +80,7 @@ public class TranslateLatencyTest {
     @Test
     public void windowedPercentiles() {
         long[] now = {1000L};
-        LongSupplier clock = now::get;
+        LongSupplier clock = () -> now[0];
         LanguageTools.Latency l = new LanguageTools.Latency(100, 50, clock);
         l.record(100, true); // timestamp 1000
         now[0] = 1020;      // 20ms later
@@ -95,7 +95,7 @@ public class TranslateLatencyTest {
     @Test
     public void trendTracking() {
         long[] now = {0L};
-        LongSupplier clock = now::get;
+        LongSupplier clock = () -> now[0];
         LanguageTools.Latency l = new LanguageTools.Latency(100, 3600000, clock);
         // First 10 measurements: high latency
         for (int i = 0; i < 10; i++) {
@@ -127,7 +127,7 @@ public class TranslateLatencyTest {
     @Test
     public void movingAverages() {
         long[] now = {0L};
-        LongSupplier clock = now::get;
+        LongSupplier clock = () -> now[0];
         LanguageTools.Latency l = new LanguageTools.Latency(100, 3600000, clock);
         for (int i = 1; i <= 20; i++) {
             l.record(i * 10L, true);
