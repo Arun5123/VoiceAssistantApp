@@ -1,5 +1,6 @@
 package com.example.voiceassistant.answers;
 
+import com.example.voiceassistant.features.perf.RequestLatency;
 import com.example.voiceassistant.utils.OutboundGuard;
 import com.example.voiceassistant.utils.Redactor;
 import android.util.Log;
@@ -48,34 +49,43 @@ public final class Http {
     /** retry[0] is set when the request failed in a way worth trying again (network, server error). */
     private static String getOnce(String url, boolean[] retry) {
         HttpURLConnection conn = null;
+        RequestLatency.Handle timing = RequestLatency.GLOBAL.start();
         try {
             conn = OutboundGuard.open(url);
             conn.setRequestProperty("User-Agent", USER_AGENT);
             conn.setRequestProperty("Accept-Language", "en-IN,en;q=0.9,ta;q=0.8");
             conn.setConnectTimeout(6000);
             conn.setReadTimeout(8000);
+            long t0 = System.currentTimeMillis();
             int code = conn.getResponseCode();
+            long ms = System.currentTimeMillis() - t0;
             if (code != HttpURLConnection.HTTP_OK) {
                 Log.w(TAG, "HTTP " + code + " for " + Redactor.url(url));
                 retry[0] = code >= 500;
+                timing.fail();
                 return null;
             }
+            // First successful response is the cold start.
+            if (RequestLatency.GLOBAL.coldMs() < 0) RequestLatency.GLOBAL.recordCold(ms);
             try (BufferedReader reader = new BufferedReader(
                     new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
                 StringBuilder sb = new StringBuilder();
                 char[] buf = new char[8192];
                 int n;
                 while ((n = reader.read(buf)) > 0 && sb.length() < MAX_BYTES) sb.append(buf, 0, n);
+                timing.ok(ms);
                 return sb.toString();
             }
         } catch (OutboundGuard.Blocked e) {
             // Kept on the phone on purpose: asking again would be blocked (and counted) again, 600 ms later. OutboundGuard has
             // already counted it with its reason for "what left my phone".
             retry[0] = false;
+            timing.fail();
             return null;
         } catch (IOException e) {
             Log.w(TAG, "Request failed: " + e.getMessage());
             retry[0] = true;
+            timing.fail();
             return null;
         } finally {
             if (conn != null) conn.disconnect();
