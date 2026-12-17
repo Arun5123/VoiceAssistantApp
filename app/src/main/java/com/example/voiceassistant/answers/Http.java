@@ -1,5 +1,6 @@
 package com.example.voiceassistant.answers;
 
+import com.example.voiceassistant.features.perf.LatencyTracker;
 import com.example.voiceassistant.features.perf.RequestLatency;
 import com.example.voiceassistant.utils.OutboundGuard;
 import com.example.voiceassistant.utils.Redactor;
@@ -50,6 +51,8 @@ public final class Http {
     private static String getOnce(String url, boolean[] retry) {
         HttpURLConnection conn = null;
         RequestLatency.Handle timing = RequestLatency.GLOBAL.start();
+        String host = extractHost(url);
+        LatencyTracker.StartHandle endpointTiming = LatencyTracker.global().startHttpRequest(host);
         try {
             conn = OutboundGuard.open(url);
             conn.setRequestProperty("User-Agent", USER_AGENT);
@@ -63,6 +66,7 @@ public final class Http {
                 Log.w(TAG, "HTTP " + code + " for " + Redactor.url(url));
                 retry[0] = code >= 500;
                 timing.fail();
+                endpointTiming.fail();
                 return null;
             }
             // First successful response is the cold start.
@@ -74,6 +78,7 @@ public final class Http {
                 int n;
                 while ((n = reader.read(buf)) > 0 && sb.length() < MAX_BYTES) sb.append(buf, 0, n);
                 timing.ok(ms);
+                endpointTiming.ok(ms);
                 return sb.toString();
             }
         } catch (OutboundGuard.Blocked e) {
@@ -81,14 +86,32 @@ public final class Http {
             // already counted it with its reason for "what left my phone".
             retry[0] = false;
             timing.fail();
+            endpointTiming.fail();
             return null;
         } catch (IOException e) {
             Log.w(TAG, "Request failed: " + e.getMessage());
             retry[0] = true;
             timing.fail();
+            endpointTiming.fail();
             return null;
         } finally {
             if (conn != null) conn.disconnect();
+        }
+    }
+
+    /** Extract hostname from URL for endpoint tracking. */
+    private static String extractHost(String url) {
+        try {
+            int hostStart = url.indexOf("://");
+            if (hostStart < 0) hostStart = 0;
+            else hostStart += 3;
+            int hostEnd = url.indexOf('/', hostStart);
+            int portStart = url.indexOf(':', hostStart);
+            if (portStart >= 0 && (hostEnd < 0 || portStart < hostEnd)) hostEnd = portStart;
+            if (hostEnd < 0) hostEnd = url.length();
+            return url.substring(hostStart, hostEnd).toLowerCase();
+        } catch (Exception e) {
+            return "unknown";
         }
     }
 
