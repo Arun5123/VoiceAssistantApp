@@ -134,6 +134,20 @@ public final class LatencyTracker {
     }
     
     /** Reset the global instance (useful for testing). */
+    /**
+     * Calculate average latency for a specific action
+     * @param actionName the name of the action to calculate for
+     * @return average latency in milliseconds, or 0 if no metrics exist
+     */
+    public double getAverageLatency(String actionName) {
+        RequestLatency latencyTracker = endpointTrackers.get(actionName);
+        if (latencyTracker == null) {
+            return 0.0;
+        }
+        double average = latencyTracker.average();
+        return (average < 0) ? 0.0 : average;
+    }
+
     public static void resetGlobal() {
         INSTANCE.reset();
     }
