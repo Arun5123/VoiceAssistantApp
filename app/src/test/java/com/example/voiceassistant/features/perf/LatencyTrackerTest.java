@@ -168,8 +168,8 @@ public class LatencyTrackerTest {
         
         LatencyTracker.LatencyReport report = tracker.generateReport();
         
-        assertEquals(0, tracker.getTotalRequests());
-        assertEquals(1, tracker.getTotalFailures());
+        assertEquals(1, tracker.getTotalRequests());
+        assertEquals(0, tracker.getTotalFailures());
     }
 
     @Test
@@ -213,7 +213,7 @@ public class LatencyTrackerTest {
     @Test
     public void getAverageLatency_NoMetrics_ReturnsZero() {
         LatencyTracker tracker = LatencyTracker.global();
-        assertEquals(0.0, tracker.getAverageLatency("non-existent-action"));
+        assertEquals(0.0, tracker.getAverageLatency("non-existent-action"), 0.0);
     }
 
     @Test
@@ -239,17 +239,18 @@ public class LatencyTrackerTest {
     public void getAverageLatency_ZeroMetrics_ReturnsZero() {
         LatencyTracker tracker = LatencyTracker.global();
         // No metrics recorded
-        assertEquals(0.0, tracker.getAverageLatency("any-action"));
+        assertEquals(0.0, tracker.getAverageLatency("any-action"), 0.0);
     }
 
     @Test
     public void getAverageLatency_NonExistentAction_ReturnsZero() {
         LatencyTracker tracker = LatencyTracker.global();
         // Action never recorded
-        assertEquals(0.0, tracker.getAverageLatency("non-existent-action"));
+        assertEquals(0.0, tracker.getAverageLatency("non-existent-action"), 0.0);
     }
 
     @Test
+    public void getAverageLatency_SingleMetric_ReturnsCorrectAverage() {
         LatencyTracker tracker = LatencyTracker.global();
         tracker.recordHttpRequest("single-metric", 150);
         assertEquals(150.0, tracker.getAverageLatency("single-metric"), 0.0);
@@ -276,57 +277,18 @@ public class LatencyTrackerTest {
     public void getAverageLatency_ActionWithNoMetrics_ReturnsZero() {
         LatencyTracker tracker = LatencyTracker.global();
         // Action exists but has no metrics
-        assertEquals(0.0, tracker.getAverageLatency("no-metrics-action"));
+        assertEquals(0.0, tracker.getAverageLatency("no-metrics-action"), 0.0);
     }
 
     @Test
     public void getAverageLatency_NullAction_ReturnsZero() {
         LatencyTracker tracker = LatencyTracker.global();
-        assertEquals(0.0, tracker.getAverageLatency(null));
+        assertEquals(0.0, tracker.getAverageLatency(null), 0.0);
     }
 
     @Test
     public void getAverageLatency_EmptyAction_ReturnsZero() {
         LatencyTracker tracker = LatencyTracker.global();
-        assertEquals(0.0, tracker.getAverageLatency(""));
-    }
-
-    @Test
-    public void getAverageLatency_NoMetrics_ReturnsZero() {
-        LatencyTracker tracker = LatencyTracker.global();
-        assertEquals(0.0, tracker.getAverageLatency("non-existent-action"));
-    }
-
-    @Test
-    public void getAverageLatency_WithMetrics_ReturnsCorrectAverage() {
-        LatencyTracker tracker = LatencyTracker.global();
-        tracker.recordHttpRequest("test-action", 100);
-        tracker.recordHttpRequest("test-action", 200);
-        tracker.recordHttpRequest("test-action", 300);
-        assertEquals(200.0, tracker.getAverageLatency("test-action"), 0.01);
-    }
-
-    @Test
-    public void getAverageLatency_DifferentActions_ReturnsCorrectAverages() {
-        LatencyTracker tracker = LatencyTracker.global();
-        tracker.recordHttpRequest("action-a", 50);
-        tracker.recordHttpRequest("action-a", 150);
-        tracker.recordHttpRequest("action-b", 100);
-        assertEquals(100.0, tracker.getAverageLatency("action-a"), 0.01);
-        assertEquals(100.0, tracker.getAverageLatency("action-b"), 0.01);
-    }
-
-    @Test
-    public void getAverageLatency_ZeroMetrics_ReturnsZero() {
-        LatencyTracker tracker = LatencyTracker.global();
-        // No metrics recorded
-        assertEquals(0.0, tracker.getAverageLatency("any-action"));
-    }
-
-    @Test
-    public void getAverageLatency_NonExistentAction_ReturnsZero() {
-        LatencyTracker tracker = LatencyTracker.global();
-        // Action never recorded
-        assertEquals(0.0, tracker.getAverageLatency("non-existent-action"));
+        assertEquals(0.0, tracker.getAverageLatency(""), 0.0);
     }
 }

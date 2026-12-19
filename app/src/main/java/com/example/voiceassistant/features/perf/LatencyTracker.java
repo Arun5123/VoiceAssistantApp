@@ -140,6 +140,9 @@ public final class LatencyTracker {
      * @return average latency in milliseconds, or 0 if no metrics exist
      */
     public double getAverageLatency(String actionName) {
+        if (actionName == null) {
+            return 0.0;
+        }
         RequestLatency latencyTracker = endpointTrackers.get(actionName);
         if (latencyTracker == null) {
             return 0.0;
