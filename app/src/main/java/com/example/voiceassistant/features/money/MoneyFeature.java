@@ -388,7 +388,7 @@ public class MoneyFeature implements Feature {
         }
         double left = budget - spent;
         int pct = BudgetAlert.percent(budget, spent);
-        if (left >= 0) {
+        if (left  >  0) {
             c.reply(ta ? "மாத பட்ஜெட் " + Rupees.speak(budget, true) + ". இதுவரை " + Rupees.speak(spent, true) + " செலவு ("
                     + pct + " சதவீதம்); இன்னும் " + Rupees.speak(left, true) + " மீதம்."
                     : "You've spent " + Rupees.speak(spent, false) + " of your " + Rupees.speak(budget, false)

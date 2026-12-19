@@ -150,7 +150,7 @@ public final class BillPlanText {
         StringBuilder sb = new StringBuilder();
         if (m.salary > 0) {
             double left = m.salary - p.total;
-            if (left >= 0) {
+            if (left > 0) {
                 sb.append(ta ? " உங்கள் சம்பளம் " + money(m.salary, true) + "; எல்லா பில்களுக்கும் பிறகு மற்ற செலவுகளுக்கு சுமார் " + money(left, true) + " மீதம்."
                         : " Against your salary of " + money(m.salary, false) + ", that leaves about " + money(left, false) + " for everything else.");
             } else {
@@ -161,9 +161,9 @@ public final class BillPlanText {
             double inHand = m.income - m.spent;
             double left = inHand - p.unpaidTotal;
             sb.append(ta ? " நீங்கள் சொன்ன கணக்கின்படி இந்த மாதம் வரவு " + money(m.income, true) + ", செலவு " + money(m.spent, true) + "; "
-                    + (left >= 0 ? "பில்களுக்குப் பிறகு சுமார் " + money(left, true) + " மீதம்." : "பில்களுக்கு " + money(-left, true) + " குறைவு.")
+                    + (left > 0 ? "பில்களுக்குப் பிறகு சுமார் " + money(left, true) + " மீதம்." : "பில்களுக்கு " + money(-left, true) + " குறைவு.")
                     : " Going by what you've told me, " + money(m.income, false) + " came in this month and you've spent " + money(m.spent, false) + ", so "
-                    + (left >= 0 ? "after the unpaid bills about " + money(left, false) + " is left." : "you're about " + money(-left, false) + " short for the unpaid bills."));
+                    + (left > 0 ? "after the unpaid bills about " + money(left, false) + " is left." : "you're about " + money(-left, false) + " short for the unpaid bills."));
         }
         LocalDate payday = BillPlanner.nextSalary(m.salaryDay, today);
         if (payday != null && payday.isAfter(today) && p.unpaidCount > 0) {
