@@ -18,6 +18,7 @@ Conventions:
 Known issues: Many bugs tracked in `docs/JARVIS_SPEC.md`.
 
 TASKS:
+- [x] [tester] Finalize project documentation and remove temporary test artifacts.
 - [ ] [architect] Single source of truth for intents (routing table).
 - [ ] [developer] Split `SpeechProcessor` (1,600+ lines).
 - [ ] [developer] Migrate to WorkManager for periodic jobs.
