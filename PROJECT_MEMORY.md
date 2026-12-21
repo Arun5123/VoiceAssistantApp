@@ -1,4 +1,4 @@
-Jarvis is a personal-use Android voice assistant, private by default (no data leaves the phone, keyless, free). 
+Jarvis is a personal-use Android voice assistant, private by default (no data leaves the phone, keyless, free). No paid APIs are used, and no user data leaves the phone except for plain web searches. It supports both English and Tamil.
 
 Tech stack: Android (Java/Kotlin), Gradle, Android SDK.
 Folder structure:
@@ -12,7 +12,7 @@ Key modules: `features/` (feature implementations), `features/api/` (APIs).
 How to run/test: Use `./gradlew` for builds and tests.
 Conventions:
 - Confirmation required for critical actions (send, call, pay, delete).
-- Privacy-first: SMS, photos, etc., processed on-device.
+- Privacy-first: SMS, photos, etc., processed on-device. No paid APIs are used, and no user data leaves the phone except for plain web searches.
 - Conversations are multi-turn and context-aware.
 
 Known issues: Many bugs tracked in `docs/JARVIS_SPEC.md`.
