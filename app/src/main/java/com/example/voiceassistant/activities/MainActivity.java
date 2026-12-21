@@ -582,8 +582,30 @@ public class MainActivity extends AppCompatActivity {
         else toggleListeningButton.setText(R.string.pause_button);
 
         permissionBanner.setVisibility(hasMicPermission() ? View.GONE : View.VISIBLE);
-        permissionBanner.setText(shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO)
-                || !permissionsRequested ? R.string.permissions_missing : R.string.permissions_denied_forever);
+        if (hasMicPermission()) {
+            permissionBanner.setText(R.string.permissions_granted);
+        } else {
+            // First-time users (permissionsRequested is false) see a rationale message
+            // Users who explicitly denied with "Don't ask again" see the denied forever message
+            List<String> missing = missingPermissions();
+            if (!permissionsRequested || missing.isEmpty()) {
+                // Edge case: no missing permissions but mic not granted, or first-time user
+                permissionBanner.setText(R.string.permissions_missing);
+            } else {
+                boolean showRationale = false;
+                for (String perm : missing) {
+                    if (shouldShowRequestPermissionRationale(perm)) {
+                        showRationale = true;
+                        break;
+                    }
+                }
+                if (showRationale) {
+                    permissionBanner.setText(R.string.permissions_missing);
+                } else {
+                    permissionBanner.setText(R.string.permissions_denied_forever);
+                }
+            }
+        }
         overlayBanner.setVisibility(Settings.canDrawOverlays(this) ? View.GONE : View.VISIBLE);
         notificationBanner.setVisibility(NotificationReaderService.isEnabled(this) ? View.GONE : View.VISIBLE);
         renderGlance();
@@ -613,11 +635,15 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void requestPermissionsOrOpenSettings() {
-        // After a second denial Android stops showing the dialog; send the user to app settings.
-        if (permissionsRequested && !shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO)) {
-            startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    Uri.fromParts("package", getPackageName(), null)));
-            return;
+        // After a second denial Android stops showing the dialog; send the user to app settings if needed.
+        if (permissionsRequested) {
+            // Only check RECORD_AUDIO for "Don't ask again" - this is the critical permission
+            // The original code only checked RECORD_AUDIO, not all permissions
+            if (!shouldShowRequestPermissionRationale(Manifest.permission.RECORD_AUDIO)) {
+                startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", getPackageName(), null)));
+                return;
+            }
         }
         List<String> missing = missingPermissions();
         if (!missing.isEmpty()) permissionLauncher.launch(missing.toArray(new String[0]));
