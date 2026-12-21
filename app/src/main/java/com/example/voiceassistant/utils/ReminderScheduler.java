@@ -25,6 +25,7 @@ public class ReminderScheduler {
     public static final String EXTRA_ID = "reminder_id";
     public static final String EXTRA_TEXT = "reminder_text";
 
+
     public static void schedule(Context context, String text, long triggerAtMillis) {
         int id = freeId(System.currentTimeMillis(), prefs(context).getAll().keySet());
         try {
